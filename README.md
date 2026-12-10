@@ -3,9 +3,9 @@
 An interactive, single-file bring-up guide for a breadboard darts scorer powered by a 5 V adapter:
 an STM32F103C8T6 Blue Pill, two HT16K33 seven-segment backpacks and two 20x4 PCF8574 LCDs on one 5 V I2C
 bus, two eight-module MAX7219 8x8 boards for Cricket marks behind a 74HCT541 buffer, a 3x4
-keypad with LED lighting, an RGB status LED, a passive buzzer, and PWM audio through a PAM8403
-amplifier with a switched 3.5 mm line output. It scores 301, 501 or Cricket for one to four players.
-Matches project brief v4.8.
+keypad with LED lighting, an RGB status LED, a passive buzzer, and PWM audio to a 3.5 mm line
+output for an external powered speaker. It scores 301, 501 or Cricket for one to four players.
+Matches project brief v4.9 and Altium BOM v12.
 
 ### ▶ [Open the build runner](https://buttonoperator.github.io/301-darts-scorer-stm32-runner/)
 
@@ -16,7 +16,7 @@ directly to use it at the bench without a network.
 
 ## What the page does
 
-- Walks 34 steps in nine stages, one subsystem at a time. Each stage ends in a measured pass
+- Walks 33 steps in nine stages, one subsystem at a time. Each stage ends in a measured pass
   criterion before the next subsystem is connected.
 - Lights the pins for the current step on a pin map of every part. Selecting a pin traces
   its net across all parts.
@@ -34,7 +34,7 @@ directly to use it at the bench without a network.
 | 5 | Keypad and lighting | 12 of 12 keys, one event per press |
 | 6 | Buttons and pot | Active-low read, ADC sweeps 0 to 4095 |
 | 7 | Status | Three LED colors, three buzzer tones |
-| 8 | Audio | Clean tone, 5 V rail at or above 4.75 V, speaker mutes with a plug in J5 |
+| 8 | Audio | Clean tone on both channels at the plug, 0.35 V RMS or less at the volume cap |
 | 9 | Integration | Both rails in tolerance under full load, current below the adapter rating |
 
 ## Status

@@ -1,5 +1,5 @@
-/* board.h : pin map v2 (2026-11-20) for the 301 Darts Scorer, STM32F103C8T6 Blue Pill.
- * Project brief v4.8, parts update 2026-12-10 (3x4 keypad, 2004 LCDs, 8-module matrix boards). Pin modes are set in CubeMX. These macros only name the pins the drivers use.
+/* board.h : pin map v2.1 (2026-12-10) for the 301 Darts Scorer, STM32F103C8T6 Blue Pill.
+ * Project brief v4.9 (3x4 keypad, 2004 LCDs, 8-module matrix boards). Pin modes are set in CubeMX. These macros only name the pins the drivers use.
  * Status: written against the pin map. Not yet run on hardware. */
 #ifndef BOARD_H
 #define BOARD_H
@@ -59,7 +59,7 @@
 extern I2C_HandleTypeDef hi2c1;   /* PB6 SCL, PB7 SDA, 100 kHz */
 extern SPI_HandleTypeDef hspi2;   /* PB13 SCK, PB15 MOSI, transmit only */
 extern TIM_HandleTypeDef htim3;   /* CH1 on PA6, buzzer */
-extern TIM_HandleTypeDef htim4;   /* CH3 on PB8, speaker PWM */
+extern TIM_HandleTypeDef htim4;   /* CH3 on PB8, audio PWM to the line output */
 extern ADC_HandleTypeDef hadc1;   /* IN0 */
 
 /* Busy-wait delay. Guaranteed minimum at 72 MHz, not a precise interval. */

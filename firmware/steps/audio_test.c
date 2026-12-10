@@ -1,5 +1,6 @@
 /* Audio: 440 Hz tone, one second on and one second off. Needs audio.c.
- * Start with a low volume and raise it while measuring the 5 V rail. */
+ * Start at volume 16 and raise it toward AUDIO_VOL_MAX while measuring the plug tip to
+ * sleeve on AC volts. Connect the powered speaker with its own volume low. */
 
 /* USER CODE BEGIN Includes */
 #include "audio.h"

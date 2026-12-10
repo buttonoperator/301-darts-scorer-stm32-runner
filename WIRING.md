@@ -1,6 +1,6 @@
 # 301 Darts Scorer: Wiring Sheet
 
-STM32F103C8T6 Blue Pill breadboard prototype. Project brief v4.8, pin map v2, 2026-11-20. Parts update 2026-12-10: 3x4 keypad,
+STM32F103C8T6 Blue Pill breadboard prototype. Project brief v4.9, pin map v2.1, 2026-12-10: 3x4 keypad,
 Hosyond 2004 (20x4) I2C LCDs, PMD Way eight-module MAX7219 boards.
 Logic is 3.3 V at the MCU. The I2C bus runs at 5 V logic. The MAX7219 lines pass through a
 74HCT541 to reach 5 V levels. Power is a 5 V regulated adapter on a barrel jack.
@@ -13,12 +13,14 @@ order and the matrix board header order are not confirmed against the parts in h
 
 ## 1. Power
 
-5 V regulated adapter, 4 A minimum (5 A recommended), 5.5 x 2.1 mm, center positive.
+Mean Well GST25U05-P1J adapter, 5 V 4 A, 5.5 x 2.1 mm, center positive. J4 Tensility 54-00151.
+F1 Bourns MF-R300. TB1 WAGO 221-413 lever connectors. C4, C5 Nichicon UVR1C102MPD (1000 uF, 16 V).
+All ordered on DigiKey 2026-11-23 (Purchase Order v8).
 
 | From | To | Notes |
 |---|---|---|
-| J4 center (+) | F1 pin 1 | F1 re-selection open. MF-R300 (3.0 A hold) is the candidate |
-| F1 pin 2 | TB1 +5V | TB1 is a screw-terminal block, the single distribution point |
+| J4 center (+) | F1 pin 1 | F1 is a Bourns MF-R300, 3.0 A hold. Confirmed after the module current measurement |
+| F1 pin 2 | TB1 +5V | TB1 is WAGO 221-413 lever connectors, the single distribution point |
 | J4 sleeve (-) | TB1 GND | |
 | TB1 +5V, TB1 GND | Breadboard 5 V and GND rails | 22 AWG pair |
 | TB1 +5V, TB1 GND | Matrix board A input header VCC, GND | Own 22 AWG pair. C4, 470 to 1000 uF, at the input header |
@@ -35,7 +37,7 @@ connector carries data only.
 
 | Rail | Loads |
 |---|---|
-| 5 V (TB1) | MAX7219 chains, both HT16K33 backpacks (VIN and VIO), both I2C LCDs, 74HCT541, PAM8403, keypad LEDs, AMS1117 input, D6 |
+| 5 V (TB1) | MAX7219 chains, both HT16K33 backpacks (VIN and VIO), both I2C LCDs, 74HCT541, keypad LEDs, AMS1117 input, D6 |
 | 3.3 V (AMS1117) | ESP32 link header (reserved) |
 | Blue Pill 3V3 pin (onboard regulator) | MCU, brightness pot |
 | MCU pins | RGB LED, buzzer |
@@ -69,7 +71,7 @@ is about 2.3 A for the board.
 | PB5 | Undo button | GPIO_Input | Pull-up, active low |
 | PB6 | I2C SCL, 4 devices | I2C1_SCL | 100 kHz, bus pulled to 5 V |
 | PB7 | I2C SDA, 4 devices | I2C1_SDA | 100 kHz, bus pulled to 5 V |
-| PB8 | Speaker PWM | TIM4_CH3 | PWM |
+| PB8 | Audio PWM, line out | TIM4_CH3 | PWM |
 | PB9 | New Game button | GPIO_Input | Pull-up, active low |
 | PB10 | DFPlayer TX (reserved) | USART3_TX | Reserved |
 | PB11 | DFPlayer RX (reserved) | USART3_RX | Reserved |
@@ -181,22 +183,18 @@ rail to the anode, cathode to GND. Always on. White LEDs with 220 ohm, about 8 t
 | PB8 | R4 (1 kohm) pin 1 |
 | R4 pin 2 | Filtered node. C1 (0.1 uF, KEMET C320C104K5R5TA) from this node to GND |
 | Filtered node | C2 (1 uF, KEMET C330C105K5R5TA) pin 1 |
-| C2 pin 2 (AUD_AC) | J5 tip and J5 ring |
-| J5 tip switch, normally closed (AUD_SW) | R5 pin 1 and R6 pin 1 (10 kohm each), and R12 (47 kohm) to GND |
+| C2 pin 2 (AUD_AC) | J5 tip and J5 ring, and R12 (47 kohm) to GND |
 | J5 sleeve | GND rail |
-| R5 pin 2 | PAM8403 L input |
-| R6 pin 2 | PAM8403 R input |
-| PAM8403 input G | GND rail |
-| PAM8403 5V, GND | 5 V rail, GND rail |
-| PAM8403 L+, L- | 8 ohm speaker |
 
-J5 is a switched 3.5 mm jack (CUI SJ1-3524N, tip switch). Terminal numbers vary by model: identify tip,
-ring, sleeve and the tip switch by continuity. The tip switch is closed to the tip with no plug, so
-the signal reaches the amplifier. A plug opens it, which mutes the speaker and leaves the signal on
-the plug. The output is line level, not specified for 32 ohm headphones.
+J5 is a CUI SJ1-3524N 3.5 mm stereo jack (in hand). Terminal numbers vary by datasheet revision:
+identify tip, ring and sleeve by continuity with a cable plugged in. Tip and ring both carry the mono
+signal. The tip-switch terminal stays unconnected.
 
-The amplifier outputs are bridge-tied. Neither speaker terminal connects to ground, and the jack
-never connects to the amplifier outputs.
+The output is line level for an external powered speaker or a line input. It is not a speaker
+output. Firmware caps the volume at AUDIO_VOL_MAX = 64, about 0.83 V peak to peak at the plug.
+R12 holds the jack side of C2 at 0 V so a plug inserted with the board running does not click.
+
+Removed 2026-12-10: PAM8403 amplifier, 8 ohm speaker, R5 and R6. The J5 tip switch is unused.
 
 ## 9. Debug
 
@@ -207,4 +205,4 @@ never connects to the amplifier outputs.
 | GND | GND |
 | 3.3 V | Open. The adapter powers the board |
 
-Designators follow Altium BOM v11.
+Designators follow Altium BOM v12.
