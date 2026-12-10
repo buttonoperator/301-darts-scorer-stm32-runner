@@ -295,12 +295,12 @@ footer button{font:500 12px var(--mono);padding:6px 11px}
 <div class="wrap">
 
 <header class="mast">
-  <div class="eyebrow">301 Darts Scorer &middot; STM32 Breadboard Prototype &middot; brief v4.8</div>
+  <div class="eyebrow">301 Darts Scorer &middot; STM32 Breadboard Prototype &middot; brief v4.8 &middot; parts update 2026-12-10</div>
   <h1>Darts Scorer, 1 to 4 Players
     <span class="sub">Blue Pill, I2C displays and LCDs, MAX7219 Cricket matrices, keypad, PWM audio, 5 V adapter</span></h1>
   <p class="lede">An STM32F103C8T6 Blue Pill scores 301, 501 or Cricket for one to four players. Two HT16K33
   backpacks show the scores, two I2C LCDs show player text, two chains of eight MAX7219 8&times;8 matrices
-  show Cricket marks, a 4&times;4 keypad takes input, and a PAM8403 amplifier plays the callouts with a
+  show Cricket marks, a 3&times;4 keypad takes input, and a PAM8403 amplifier plays the callouts with a
   switched 3.5&nbsp;mm line output. A 5&nbsp;V adapter on a barrel jack powers the board.</p>
   <p class="lede">This page is the bring-up sequence. It walks 34 steps in nine stages, one subsystem at a
   time, and lights the exact pins for the step in progress. Each stage ends in a measured pass
@@ -444,7 +444,7 @@ footer button{font:500 12px var(--mono);padding:6px 11px}
       <div class="tbl"><table class="t">
         <thead><tr><th>Block</th><th>Setting</th></tr></thead>
         <tbody>
-          <tr><td class="m">SYS</td><td>Debug = Serial Wire. Never set to No Debug. This setting also releases PA15, PB3 and PB4 for the keypad.</td></tr>
+          <tr><td class="m">SYS</td><td>Debug = Serial Wire. Never set to No Debug. This setting also releases PA15 and PB3 for the keypad, and PB4 as a spare.</td></tr>
           <tr><td class="m">RCC</td><td>HSE crystal, 8 MHz. PLL source HSE, PLLMul &times;9, SYSCLK 72 MHz. APB1 prescaler /2 (36 MHz, timers 72 MHz). APB2 72 MHz.</td></tr>
           <tr><td class="m">I2C1</td><td>PB6 SCL, PB7 SDA, standard mode 100 kHz. Four devices. The bus is pulled up to 5 V by the modules; add no pull-ups in CubeMX or on the breadboard.</td></tr>
           <tr><td class="m">SPI2</td><td>Transmit Only Master. PB13 SCK, PB15 MOSI. Data size 8 bits, MSB first, CPOL low, CPHA 1 edge, prescaler /16 (2.25 MHz). NSS software.</td></tr>
@@ -483,7 +483,9 @@ footer button{font:500 12px var(--mono);padding:6px 11px}
         <h4>Matrix power stays off the breadboard</h4>
         <p>Each chain gets its own 22 AWG pair from TB1 and a 470 to 1000 &micro;F capacitor at its input.
         Breadboard rails and dupont jumpers are not rated for a chain's current, and the drop along them
-        starves the far modules. Pass is 4.75 V or more at module 7.</p>
+        starves the far modules. Each PMD Way board is pre-chained, so all eight modules draw through its
+        input header and the board's own traces: land the pair on that header, not on a jumper. Pass is
+        4.75 V or more at the board's output header.</p>
       </div>
       <div class="why warnb">
         <h4>HCT, not HC</h4>
@@ -552,15 +554,15 @@ footer button{font:500 12px var(--mono);padding:6px 11px}
           <tr><td>Power entry</td><td>Regulated 5 V adapter, 4 A minimum, 5.5 &times; 2.1 mm center positive. J4 panel barrel jack. F1 resettable fuse (MF-R300 candidate). TB1 screw-terminal block. D6 1N5819. AMS1117-3.3 module. 22 AWG wire.</td><td class="m">5 V</td></tr>
           <tr><td>MCU and programming</td><td>Blue Pill (STM32F103C8T6), ST-Link V2</td><td class="m">3.3 V</td></tr>
           <tr><td>Score displays</td><td>2&times; Adafruit 1.2 in 4-digit 7-segment, HT16K33 I2C backpack, VIN and VIO on 5 V</td><td class="m">5 V</td></tr>
-          <tr><td>Player LCDs</td><td>2&times; 16x2 LCD with PCF8574 I2C backpack</td><td class="m">5 V</td></tr>
-          <tr><td>Cricket matrices</td><td>16&times; MAX7219 8&times;8 module in two chains of 8. 74HCT541 (DIP-20) with C3 0.1 &micro;F at pin 20. C4, C5 470 to 1000 &micro;F, 10 V or higher.</td><td class="m">5 V</td></tr>
-          <tr><td>Input</td><td>4&times;4 matrix keypad, 2 tactile buttons, 10 k&Omega; linear pot</td><td class="m">3.3 V</td></tr>
+          <tr><td>Player LCDs</td><td>2&times; Hosyond 2004 (20&times;4) LCD with PCF8574 I2C backpack, blue backlight. Sold as a 3-pack, one spare.</td><td class="m">5 V</td></tr>
+          <tr><td>Cricket matrices</td><td>2&times; PMD Way eight-module MAX7219 8&times;8 board (SKU 31587219), one per chain, red LEDs, headers supplied loose. 74HCT541 (DIP-20) with C3 0.1 &micro;F at pin 20. C4, C5 470 to 1000 &micro;F, 10 V or higher.</td><td class="m">5 V</td></tr>
+          <tr><td>Input</td><td>3&times;4 matrix keypad, 7-pin tail, 2 tactile buttons, 10 k&Omega; linear pot</td><td class="m">3.3 V</td></tr>
           <tr><td>Keypad lighting</td><td>4 white LEDs (D2 to D5), 4 &times; 220 &Omega; (R7 to R10)</td><td class="m">5 V</td></tr>
           <tr><td>Status</td><td>RGB LED, common cathode, 3 resistors. Passive piezo buzzer.</td><td class="m">3.3 V</td></tr>
           <tr><td>Audio</td><td>PAM8403 module, 8 &Omega; speaker, R4 1 k&Omega;, C1 0.1 &micro;F (KEMET C320C104K5R5TA), C2 1 &micro;F (KEMET C330C105K5R5TA), R5 and R6 10 k&Omega;, R12 47 k&Omega;, J5 switched 3.5 mm jack (CUI SJ1-3524N, tip switch)</td><td class="m">5 V</td></tr>
         </tbody>
       </table></div>
-      <p>Designators follow Altium BOM v11. Retired from v4.5: the parallel LCD1602, RV2 contrast pot,
+      <p>Designators follow Altium BOM v11. Superseded 2026-12-10: the 16x2 LCDs and the 4&times;4 keypad named in brief v4.8. Retired from v4.5: the parallel LCD1602, RV2 contrast pot,
       R11 link and the 1.1 A MF-R110 fuse selection. The 1N5819 diodes from Purchase Order v5.1 are now used as D6.</p>
     </div>
   </details>
@@ -587,11 +589,11 @@ footer button{font:500 12px var(--mono);padding:6px 11px}
       <p>Check CLK and DIN are not swapped at the module input, and that the module is wired at its input
       header, not its output header. Confirm CubeMX shows PB14 as GPIO_Output, not SPI2_MISO.</p>
       <h3>Module order is reversed or shifted</h3>
-      <p>Module 0 must be the module wired to the buffer. If the pattern is mirrored, the chain is fed from the wrong end.</p>
+      <p>Module 0 must be the module at the board&rsquo;s input header. If the order runs backwards, the board is fed from its output header. If each module&rsquo;s pattern is rotated or mirrored, set MX_DIGIT_IS_COLUMN, MX_FLIP_X and MX_FLIP_Y in board.h from the step 19 glyph.</p>
       <h3>Far modules dim or flicker</h3>
-      <p>The 5 V rail sags along the chain. Measure at module 7, shorten or thicken the power pair, and check the bulk capacitor polarity.</p>
-      <h3>Keypad column 3, column 4 or row 4 never responds</h3>
-      <p>PB3, PB4 and PA15 are JTAG pins at reset. They become GPIO only with SYS Debug set to Serial Wire.</p>
+      <p>The 5 V rail sags along the board. Measure at the output header, shorten or thicken the power pair, and check the bulk capacitor polarity.</p>
+      <h3>Keypad column 3 or row 4 never responds</h3>
+      <p>PB3 and PA15 are JTAG pins at reset. They become GPIO only with SYS Debug set to Serial Wire.</p>
       <h3>Several keys register per press</h3>
       <p>Row and column leads are assigned to the wrong connector pins. Map the keypad connector with a
       continuity meter before trusting any published pin order.</p>
@@ -617,7 +619,7 @@ footer button{font:500 12px var(--mono);padding:6px 11px}
           <tr><td>MCU core</td><td>Flash, PC13 blink, breakpoint, uwTick watch</td><td class="m">1 Hz, halts at main</td></tr>
           <tr><td>I2C bus</td><td>Pull-ups, scan, both LCDs, both displays, display current</td><td class="m">4 addresses, &ge; 1.7 k&Omega; total, current recorded</td></tr>
           <tr><td>Matrices</td><td>One-module current, chain order, far-end rail, total current</td><td class="m">order correct, &ge; 4.75 V at module 7</td></tr>
-          <tr><td>Keypad</td><td>All 16 keys, one event per press</td><td class="m">16 of 16, 300 ms debounce</td></tr>
+          <tr><td>Keypad</td><td>All 12 keys, one event per press</td><td class="m">12 of 12, 300 ms debounce</td></tr>
           <tr><td>Buttons and pot</td><td>Active-low read, ADC sweep</td><td class="m">0 to 4095, monotonic</td></tr>
           <tr><td>Status</td><td>Each LED channel, three buzzer tones</td><td class="m">3 colors, 3 tones</td></tr>
           <tr><td>Audio</td><td>Tone, 5 V rail, jack mute, line level</td><td class="m">clean tone, rail &ge; 4.75 V, speaker mutes</td></tr>
@@ -635,13 +637,16 @@ footer button{font:500 12px var(--mono);padding:6px 11px}
         <tbody>
           <tr><td>Adapter and fuse</td><td>5 V regulated, 4 A minimum, 5 A recommended. F1 re-selection open: MF-R300 (3.0 A hold) is the candidate. Final values follow the step 19 and step 22 measurements.</td></tr>
           <tr><td>MAX7219 module current</td><td>Unmeasured. RSET expected 10 k&Omega;. The intensity cap of 0x05 stands until the single-module reading is recorded.</td></tr>
-          <tr><td>Matrix module header order</td><td>VCC, GND, DIN, CS, CLK assumed from the common module. Confirm on the part in hand.</td></tr>
+          <tr><td>Matrix board header order</td><td>VCC, GND, DIN, CS, CLK assumed. The PMD Way listing does not state it, or the input end. Read the silkscreen on the board in hand.</td></tr>
+          <tr><td>Matrix board orientation</td><td>board.h assumes the FC-16 layout (MX_DIGIT_IS_COLUMN 1). Set by the step 19 glyph check.</td></tr>
+          <tr><td>Matrix board quantity</td><td>Two chains need two eight-module boards. Confirm two are on order.</td></tr>
           <tr><td>LCD backpack variant</td><td>PCF8574 (0x27) or PCF8574A (0x3F), and the pull-up value. Both confirmed by the step 8 and step 10 checks.</td></tr>
           <tr><td>LCD backpack bit map</td><td>lcd_i2c.c assumes P0 RS, P1 RW, P2 E, P3 backlight, P4 to P7 D4 to D7. Confirmed when step 11 passes.</td></tr>
           <tr><td>Seven-segment display current</td><td>Unmeasured. Now fed from 5 V. Estimated at about 115 mA per display at full segments.</td></tr>
           <tr><td>Audio source</td><td>PWM from internal flash, or a DFPlayer Mini on USART3 (PB10, PB11). Open.</td></tr>
-          <tr><td>Keypad connector order</td><td>Generic convention assumed (pins 1 to 4 rows, 5 to 8 columns). Not confirmed on the keypad in hand. A different order is a firmware change only.</td></tr>
-          <tr><td>Cricket keypad mapping</td><td>Single, Double, Triple entry, next player and undo are drafted in the 2026-11-20 sketch, not locked.</td></tr>
+          <tr><td>Keypad connector order</td><td>Taken from the maker key chart for the 3&times;4 keypad (2026-12-10). Confirmed by the continuity check in step 23.</td></tr>
+          <tr><td>Cricket keypad mapping</td><td>Drafted in the 2026-11-20 sketch, not locked. The 3&times;4 keypad has no A to D keys, so any function drafted on them moves to * and #, or to the arcade buttons.</td></tr>
+          <tr><td>LCD backlight current</td><td>Unmeasured on the 2004 panels. The brief v4.8 budget assumed the 16x2 figure. Measure one in series at step 11.</td></tr>
           <tr><td>Carrier board</td><td>Altium BOM v11 covers the new parts. Footprint library v10 is stale against brief v4.6. PCB work starts after integration passes.</td></tr>
           <tr><td>Firmware</td><td>The drivers on this page are not yet built with ARM GCC or run on hardware. Each is verified when its step passes.</td></tr>
           <tr><td>Computer opponent</td><td>Difficulty design is not scoped. It does not block hardware bring-up.</td></tr>
@@ -711,10 +716,11 @@ var STEPS = [
   y:"An acknowledge proves wiring, pull-ups, power and the I2C peripheral together, before any driver code exists. The address also identifies the expander: 0x20 to 0x27 is a PCF8574, 0x38 to 0x3F is a PCF8574A.",
   P:["BP.PB6","BP.PB7","LCA.SDA","LCA.SCL"],
   fk:"Check", f:"The found list holds exactly one address. SDA and SCL idle at the 5 V rail. Set LCD_A_ADDR in board.h to the address found, and LCD_B_ADDR to that address minus one."},
- /* 10 */ {g:"I2C bus", t:"Print on LCD A and set its contrast", c:["steps/lcd_test.c", "lcd_i2c.h", "lcd_i2c.c", "board.h", "board.c"], w:"Firmware, backpack trim pot",
-  d:"Run the LCD test. If the backlight is on and nothing shows, turn the trim pot on the backpack through its range before suspecting the firmware.",
+ /* 10 */ {g:"I2C bus", t:"Print on LCD A and set its contrast", c:["steps/lcd_test.c", "lcd_i2c.h", "lcd_i2c.c", "board.h", "board.c"], w:"Firmware, backpack trim pot, meter in series",
+  d:"Run the LCD test. Rows 0 to 2 show labels and row 3 shows 0 to 9 twice across all 20 columns. If the backlight is on and nothing shows, turn the trim pot on the backpack through its range before suspecting the firmware. Then put the meter in series with the LCD A VCC lead and record the module current with the backlight on.",
+  y:"A 20x4 panel splits its rows across two DDRAM lines: rows 0 and 2 share one, rows 1 and 3 the other. A wrong row base address shows as text landing on the wrong row. The current replaces the 16x2 estimate in the power budget.",
   P:["LCA.*"],
-  fk:"Check", f:"Both rows read correctly and stay stable across five power cycles. lcd_a_ok reads 1. If the backlight responds but text never appears, the backpack bit map differs from the one in lcd_i2c.c."},
+  fk:"Check", f:"All four rows read correctly, row 3 fills exactly 20 columns, and the text stays stable across five power cycles. lcd_a_ok reads 1. Module current recorded. If the backlight responds but text never appears, the backpack bit map differs from the one in lcd_i2c.c."},
  /* 11 */ {g:"I2C bus", t:"Add LCD B", c:["steps/i2c_scan.c", "steps/lcd_test.c"], w:"4 wires",
   d:"LCD B shares SDA and SCL with LCD A. Power down first.",
   W:[["LCD B GND","GND rail"],["LCD B VCC","5 V rail"],["LCD B SDA","PB7 node"],["LCD B SCL","PB6 node"]],
@@ -747,41 +753,42 @@ var STEPS = [
   P:["BP.PB12","BP.PB13","BP.PB14","BP.PB15","U2.2","U2.3","U2.4","U2.5"],
   fk:"Note", f:"Transmit Only Master leaves PB14, the SPI2 MISO pin, free for GPIO. Check that CubeMX shows PB14 as GPIO_Output, not SPI2_MISO."},
  /* 17 */ {g:"Matrices", t:"Run chain power and the bulk capacitors", w:"2 × 22 AWG pairs, C4, C5",
-  d:"Each chain gets its own 22 AWG pair from TB1 to the VCC and GND pins of its first module, and a 470 to 1000 µF electrolytic across those pins. No module is connected to the buffer yet. Read the RSET resistor on one module.",
+  d:"Solder the supplied headers to the input end of each eight-module board. Each board gets its own 22 AWG pair from TB1 to its input-header VCC and GND, and a 470 to 1000 µF electrolytic across those pins. No board is connected to the buffer yet. Read the RSET resistor on one module and the header silkscreen on each board.",
   y:"A full chain can draw about 0.9 A at the intensity cap. Breadboard rails and dupont jumpers are not rated for that, and the drop along them would starve the far modules.",
-  W:[["TB1 +5V","Chain A module 0 VCC, C4 +"],["TB1 GND","Chain A module 0 GND, C4 −"],["TB1 +5V","Chain B module 0 VCC, C5 +"],["TB1 GND","Chain B module 0 GND, C5 −"]],
+  W:[["TB1 +5V","Board A input VCC, C4 +"],["TB1 GND","Board A input GND, C4 −"],["TB1 +5V","Board B input VCC, C5 +"],["TB1 GND","Board B input GND, C5 −"]],
   P:["MXA.VCC","MXA.GND","MXA.C4+","MXA.C4-","MXB.VCC","MXB.GND","MXB.C5+","MXB.C5-","PWR.TB+","PWR.TB-"],
-  fk:"Watch", fw:1, f:"Electrolytic polarity: stripe to GND. RSET is expected at 10 kΩ, marked 103. A different value changes the current estimate. Record it."},
- /* 18 */ {g:"Matrices", t:"Wire one module and measure its current", c:["steps/matrix_one.c", "max7219.h", "max7219.c", "board.h"], w:"3 signal wires, meter in series",
-  d:"Fit module 0 of chain A only. Put the meter, on its 10 A jack, in series with that module's VCC lead. Run the test: 10 s with every LED on at intensity 0x05, then 10 s in display-test mode.",
-  y:"This one reading sets the adapter size, the fuse value and the intensity cap. The brief estimates about 110 mA at the cap and up to 330 mA in display-test mode.",
-  W:[["U2 pin 18 (Y1)","Chain A module 0 CLK"],["U2 pin 17 (Y2)","Chain A module 0 DIN"],["U2 pin 16 (Y3)","Chain A module 0 CS"]],
+  fk:"Watch", fw:1, f:"Electrolytic polarity: stripe to GND. RSET is expected at 10 kΩ, marked 103. A different value changes the current estimate. Record it, and record the input-header pin order from the silkscreen."},
+ /* 18 */ {g:"Matrices", t:"Wire board A: orientation and one-module current", c:["steps/matrix_one.c", "max7219.h", "max7219.c", "board.h"], w:"3 signal wires, meter in series",
+  d:"Connect board A only. Put the meter, on its 10 A jack, in series with the board VCC lead. The test runs four 10 s phases: all blank (baseline), an orientation glyph on module 0, module 0 fully lit at intensity 0x05, and module 0 alone in display-test mode. The glyph is the top row and left column lit with one dot bottom right. If it shows rotated or mirrored, change MX_DIGIT_IS_COLUMN, MX_FLIP_X or MX_FLIP_Y in board.h and rerun.",
+  y:"The board is pre-chained, so one module cannot be isolated. Subtracting the blank baseline from phases 3 and 4 gives one module's LED current, which sets the adapter size, the fuse value and the intensity cap. The brief estimates about 110 mA at the cap and up to 330 mA in display-test mode.",
+  W:[["U2 pin 18 (Y1)","Board A input CLK"],["U2 pin 17 (Y2)","Board A input DIN"],["U2 pin 16 (Y3)","Board A input CS"]],
   P:["U2.18","U2.17","U2.16","MXA.CLK","MXA.DIN","MXA.CS","BP.PB12","BP.PB13","BP.PB15"],
-  fk:"Watch", fw:1, f:"Display-test mode ignores the intensity register. Run it with one module only. Record both currents and the RSET value before adding modules."},
- /* 19 */ {g:"Matrices", t:"Complete chain A", c:["steps/matrix_chain.c", "max7219.h", "max7219.c"], w:"7 modules",
-  d:"Power down. Join modules 1 to 7 to module 0 through their own output-to-input headers. Run the chain test. Module m lights its top m+1 rows for five seconds, then every LED lights at the cap.",
+  fk:"Watch", fw:1, f:"Display-test mode ignores the intensity register. The driver puts module 0 alone into test mode and writes every other module out of it. Never loop it over a whole board. Record the baseline, both module currents, the RSET value and the orientation settings."},
+ /* 19 */ {g:"Matrices", t:"Board A: module order and full-board load", c:["steps/matrix_chain.c", "max7219.h", "max7219.c"], w:"Firmware, meter on DC volts",
+  d:"Run the chain test. Module m lights its top m+1 rows for five seconds, then every LED lights at the cap. Measure the 5 V rail at the far end of the board, at the output header.",
   P:["MXA.*"],
-  fk:"Check", f:"Chain A shows one row on module 0 rising to eight rows on module 7. All 64 LEDs light on every module in the second phase. The 5 V rail at module 7 reads 4.75 V or higher."},
- /* 20 */ {g:"Matrices", t:"Wire chain B", c:["steps/matrix_chain.c", "max7219.h", "max7219.c"], w:"3 signal wires, 8 modules",
+  fk:"Check", f:"Board A shows one row on module 0, at the input end, rising to eight rows on module 7. All 64 LEDs light on every module in the second phase. The 5 V rail at the output header reads 4.75 V or higher."},
+ /* 20 */ {g:"Matrices", t:"Wire board B", c:["steps/matrix_chain.c", "max7219.h", "max7219.c"], w:"3 signal wires",
   d:"Chain B shares CLK and DIN with chain A at the buffer outputs. Its LOAD line has its own buffer channel.",
-  W:[["U2 pin 18 (Y1) node","Chain B module 0 CLK"],["U2 pin 17 (Y2) node","Chain B module 0 DIN"],["U2 pin 15 (Y4)","Chain B module 0 CS"]],
+  W:[["U2 pin 18 (Y1) node","Board B input CLK"],["U2 pin 17 (Y2) node","Board B input DIN"],["U2 pin 15 (Y4)","Board B input CS"]],
   P:["U2.15","U2.17","U2.18","MXB.*","BP.PB14"],
   fk:"Check", f:"Chain B shows the same row pattern as chain A, independently. Writes to one chain never change the other."},
  /* 21 */ {g:"Matrices", t:"All 16 modules at the cap: rail and current", c:["steps/matrix_chain.c"], w:"Meter on DC volts, then DC amps in series",
-  d:"With every LED on at intensity 0x05, measure the 5 V rail at module 7 of each chain. Then measure the total adapter current in series between J4 and F1.",
+  d:"With every LED on at intensity 0x05, measure the 5 V rail at the output header of each board. Then measure the total adapter current in series between J4 and F1.",
   y:"This is the heaviest load the firmware allows. It checks the wiring gauge, the bulk capacitors and the adapter rating together.",
   P:["MXA.VCC","MXB.VCC","PWR.J4+","PWR.F1.1"],
   fk:"Check", f:"Both far-end readings 4.75 V or higher. Total current below the adapter rating with margin. Record it. Brief estimate: about 1.8 A for the matrices alone."},
 
- /* 22 */ {g:"Keypad", t:"Wire the keypad matrix", w:"8 wires",
-  d:"Rows are outputs that idle high. Columns are inputs with internal pull-ups. Identify the row and column leads on the keypad connector with a continuity meter before wiring.",
-  W:[["KP R1","Blue Pill PA4"],["KP R2","Blue Pill PA5"],["KP R3","Blue Pill PA7"],["KP R4","Blue Pill PA15"],["KP C1","Blue Pill PB0"],["KP C2","Blue Pill PB1"],["KP C3","Blue Pill PB3"],["KP C4","Blue Pill PB4"]],
-  P:["KP.*","BP.PA4","BP.PA5","BP.PA7","BP.PA15","BP.PB0","BP.PB1","BP.PB3","BP.PB4"],
-  fk:"Watch", fw:1, f:"PA15, PB3 and PB4 are JTAG pins at reset. They work as GPIO only with SYS Debug set to Serial Wire."},
- /* 23 */ {g:"Keypad", t:"Scan and decode all 16 keys", c:["steps/keypad_test.c", "keypad.h", "keypad.c", "lcd_i2c.h", "lcd_i2c.c", "board.h", "board.c"], w:"Firmware",
-  d:"Drive one row low at a time and read the four columns. A pressed key reads low on its column. Apply the 300 ms debounce from the requirements. Show the decoded key on LCD A.",
+ /* 22 */ {g:"Keypad", t:"Check and wire the 3×4 keypad", w:"Continuity meter, then 7 wires",
+  d:"Rows are outputs that idle high. Columns are inputs with internal pull-ups. Before wiring, hold each key and confirm continuity between its two tail pins from the maker chart, and nowhere else: 1 = pins 2+3, 2 = 1+2, 3 = 2+5, 4 = 3+7, 5 = 1+7, 6 = 5+7, 7 = 3+6, 8 = 1+6, 9 = 5+6, * = 3+4, 0 = 1+4, # = 4+5. Count the tail pins: the chart labels seven.",
+  y:"The chart decodes to rows on pins 2, 7, 6, 4 and columns on pins 3, 1, 5. The MCU pins are unchanged from the 4×4 build; only the tail order differs. PB4 is no longer used.",
+  W:[["KP pin 1 (C2)","Blue Pill PB1"],["KP pin 2 (R1)","Blue Pill PA4"],["KP pin 3 (C1)","Blue Pill PB0"],["KP pin 4 (R4)","Blue Pill PA15"],["KP pin 5 (C3)","Blue Pill PB3"],["KP pin 6 (R3)","Blue Pill PA7"],["KP pin 7 (R2)","Blue Pill PA5"]],
+  P:["KP.*","BP.PA4","BP.PA5","BP.PA7","BP.PA15","BP.PB0","BP.PB1","BP.PB3"],
+  fk:"Watch", fw:1, f:"All 12 keys match the chart by continuity before any wire goes in. PA15 and PB3 are JTAG pins at reset. They work as GPIO only with SYS Debug set to Serial Wire."},
+ /* 23 */ {g:"Keypad", t:"Scan and decode all 12 keys", c:["steps/keypad_test.c", "keypad.h", "keypad.c", "lcd_i2c.h", "lcd_i2c.c", "board.h", "board.c"], w:"Firmware",
+  d:"Drive one row low at a time and read the three columns. A pressed key reads low on its column. Apply the 300 ms debounce from the requirements. Show the decoded key on LCD A.",
   P:["KP.*"],
-  fk:"Check", f:"All 16 keys decode to the correct legend. Each press produces one event."},
+  fk:"Check", f:"All 12 keys decode to the correct legend. Each press produces one event."},
  /* 24 */ {g:"Keypad", t:"Add keypad lighting", w:"4 white LEDs, 4 × 220 Ω, 5 V rail",
   d:"Four white LEDs placed around the keypad, each with its own 220 Ω series resistor between the 5 V rail and its anode. Cathodes go to ground. The LEDs are lit whenever the 5 V rail is up. No MCU pin is used.",
   W:[["5 V rail","R7, R8, R9, R10, one per LED"],["Each resistor, other end","LED anode (long lead)"],["Each LED cathode","GND rail"]],
@@ -849,7 +856,7 @@ var PK = {
         ["NRST","","open","nc"], ["3V3","","BP_3V3","p3","3V3b"], ["GND","","GND","gnd","GNDc"], ["GND","","GND","gnd","GNDb"]],
      R:[["3V3","","BP_3V3","p3","3V3a"], ["GND","","GND","gnd","GNDa"], ["5V","via D6","BP_5V","p5"], ["PB9","in, PU","BTN_NEW","inp"],
         ["PB8","TIM4_CH3","AUD_PWM","aud"], ["PB7","I2C1_SDA","I2C_SDA","i2c"], ["PB6","I2C1_SCL","I2C_SCL","i2c"], ["PB5","in, PU","BTN_UNDO","inp"],
-        ["PB4","in, PU","KEY_C4","key"], ["PB3","in, PU","KEY_C3","key"], ["PA15","GPIO out","KEY_R4","key"], ["PA12","USB D+","reserved","rsv"],
+        ["PB4","","spare","nc"], ["PB3","in, PU","KEY_C3","key"], ["PA15","GPIO out","KEY_R4","key"], ["PA12","USB D+","reserved","rsv"],
         ["PA11","USB D−","reserved","rsv"], ["PA10","GPIO out","LED_B","stat"], ["PA9","GPIO out","LED_G","stat"], ["PA8","GPIO out","LED_R","stat"],
         ["PB15","SPI2_MOSI","MX_DIN","mx"], ["PB14","GPIO out","MX_CSB","mx"], ["PB13","SPI2_SCK","MX_CLK","mx"], ["PB12","GPIO out","MX_CSA","mx"]]},
  PWR:{ref:"Power entry", part:"J4, F1, TB1, D6, AMS1117-3.3", kind:"row", note:"J4 is a panel barrel jack, 5.5 × 2.1 mm, center positive. TB1 is the single distribution point for the breadboard rails and both matrix chains. AMS1117 module pins VIN, OUT, GND left to right, component side facing, pins down.",
@@ -862,9 +869,9 @@ var PK = {
      P:[["SCL","clock","I2C_SCL","i2c"],["SDA","data","I2C_SDA","i2c"],["GND","ground","GND","gnd"],["VIN","LED supply","+5V","p5"],["VIO","logic supply","+5V","p5"]]},
  DS2:{ref:"DS2", part:"HT16K33 backpack, 0x71", kind:"row", note:"A0 jumper bridged. Pin order as DS1.",
      P:[["SCL","clock","I2C_SCL","i2c"],["SDA","data","I2C_SDA","i2c"],["GND","ground","GND","gnd"],["VIN","LED supply","+5V","p5"],["VIO","logic supply","+5V","p5"]]},
- LCA:{ref:"LCD A", part:"DS3, 16x2 LCD, PCF8574 backpack", kind:"row", note:"Common backpack header order GND, VCC, SDA, SCL. Read the silkscreen on the part in hand. Contrast is the trim pot on the backpack. Address 0x27 (PCF8574) or 0x3F (PCF8574A), confirmed by scan.",
+ LCA:{ref:"LCD A", part:"DS3, Hosyond 2004 (20x4), PCF8574 backpack", kind:"row", note:"Common backpack header order GND, VCC, SDA, SCL. Read the silkscreen on the part in hand. Contrast is the trim pot on the backpack. Address 0x27 (PCF8574) or 0x3F (PCF8574A), confirmed by scan. The listing gives 0x27 and 5 V. The backlight jumper on the backpack must be fitted.",
      P:[["GND","ground","GND","gnd"],["VCC","supply","+5V","p5"],["SDA","data","I2C_SDA","i2c"],["SCL","clock","I2C_SCL","i2c"]]},
- LCB:{ref:"LCD B", part:"DS4, 16x2 LCD, PCF8574 backpack", kind:"row", note:"A0 bridged, one address below LCD A. Pin order as LCD A.",
+ LCB:{ref:"LCD B", part:"DS4, Hosyond 2004 (20x4), PCF8574 backpack", kind:"row", note:"A0 bridged, one address below LCD A. Pin order as LCD A.",
      P:[["GND","ground","GND","gnd"],["VCC","supply","+5V","p5"],["SDA","data","I2C_SDA","i2c"],["SCL","clock","I2C_SCL","i2c"]]},
  U2:{ref:"U2", part:"74HCT541, DIP-20", kind:"dual", pw:34, top:"notch",
      note:"Top view, notch up. Inputs on the left, outputs on the right in reverse order. Dedicated to the MAX7219 lines.",
@@ -872,15 +879,15 @@ var PK = {
         ["6","A5","GND","gnd"],["7","A6","GND","gnd"],["8","A7","GND","gnd"],["9","A8","GND","gnd"],["10","GND","GND","gnd"]],
      R:[["20","VCC","+5V","p5"],["19","OE2","GND","gnd"],["18","Y1","CLK_5V","mx"],["17","Y2","DIN_5V","mx"],["16","Y3","CSA_5V","mx"],
         ["15","Y4","CSB_5V","mx"],["14","Y5","open","nc"],["13","Y6","open","nc"],["12","Y7","open","nc"],["11","Y8","open","nc"]]},
- MXA:{ref:"Chain A", part:"J6, 8 × MAX7219 8x8, module 0 input", kind:"row", note:"Common module input order VCC, GND, DIN, CS, CLK. Confirm on the part in hand. Power comes from TB1 on its own 22 AWG pair, with C4 at the input.",
+ MXA:{ref:"Chain A", part:"J6, PMD Way 8-module board, input header", kind:"row", note:"One pre-chained board. Module 0 is the module at the input header (DIN side). Common input order VCC, GND, DIN, CS, CLK; the listing does not state it. Read the silkscreen on the part in hand. All eight modules draw through this header. Power comes from TB1 on its own 22 AWG pair, with C4 at the input.",
      P:[["VCC","supply","+5V","p5"],["GND","ground","GND","gnd"],["DIN","data","DIN_5V","mx"],["CS","load","CSA_5V","mx"],["CLK","clock","CLK_5V","mx"],
         ["C4+","470–1000 µF","+5V","p5"],["C4-","470–1000 µF","GND","gnd"]]},
- MXB:{ref:"Chain B", part:"J7, 8 × MAX7219 8x8, module 0 input", kind:"row", note:"Shares CLK and DIN with chain A. Own LOAD line, own power pair from TB1, C5 at the input.",
+ MXB:{ref:"Chain B", part:"J7, PMD Way 8-module board, input header", kind:"row", note:"Shares CLK and DIN with chain A. Own LOAD line, own power pair from TB1, C5 at the input.",
      P:[["VCC","supply","+5V","p5"],["GND","ground","GND","gnd"],["DIN","data","DIN_5V","mx"],["CS","load","CSB_5V","mx"],["CLK","clock","CLK_5V","mx"],
         ["C5+","470–1000 µF","+5V","p5"],["C5-","470–1000 µF","GND","gnd"]]},
- KP:{ref:"KP", part:"4×4 matrix keypad", kind:"row", note:"Generic 4x4 membrane convention: tail pins 1 to 4 are R1 to R4, 5 to 8 are C1 to C4. Not confirmed on this keypad. All eight lines are GPIO, so a different order is fixed in firmware.",
-     P:[["R1","row 1","KEY_R1","key"],["R2","row 2","KEY_R2","key"],["R3","row 3","KEY_R3","key"],["R4","row 4","KEY_R4","key"],
-        ["C1","col 1","KEY_C1","key"],["C2","col 2","KEY_C2","key"],["C3","col 3","KEY_C3","key"],["C4","col 4","KEY_C4","key"]]},
+ KP:{ref:"KP", part:"3×4 matrix keypad, 7-pin tail", kind:"row", note:"Drawn in tail order, pins 1 to 7. Order from the maker key chart (2026-12-10): each key joins one row pin and one column pin. Confirm every key by continuity before wiring. All seven lines are GPIO, so a different order is fixed in board.h.",
+     P:[["1","col 2 (2 5 8 0)","KEY_C2","key"],["2","row 1 (1 2 3)","KEY_R1","key"],["3","col 1 (1 4 7 *)","KEY_C1","key"],["4","row 4 (* 0 #)","KEY_R4","key"],
+        ["5","col 3 (3 6 9 #)","KEY_C3","key"],["6","row 3 (7 8 9)","KEY_R3","key"],["7","row 2 (4 5 6)","KEY_R2","key"]]},
  KL:{ref:"D2 to D5", part:"Keypad lighting, always on", kind:"row", note:"Four identical branches. White LEDs, 220 Ω each.",
      P:[["R.1","R7 to R10","+5V","p5"],["R.2","to anode","KL_A","stat"],["A","LED anode","KL_A","stat"],["K","LED cathode","GND","gnd"]]},
  SW:{ref:"SW1, SW2", part:"Undo, New Game", kind:"row",
@@ -922,7 +929,7 @@ var PTAB = [
  ["PB0","Keypad column 1","GPIO_Input","Pull-up",23],
  ["PB1","Keypad column 2","GPIO_Input","Pull-up",23],
  ["PB3","Keypad column 3","GPIO_Input","Pull-up, requires JTAG released",23],
- ["PB4","Keypad column 4","GPIO_Input","Pull-up, requires JTAG released",23],
+ ["PB4","Spare (keypad column 4 before the 3×4 keypad)","None","Unused, released by Serial Wire",null],
  ["PB5","Undo button","GPIO_Input","Pull-up, active low",25],
  ["PB6","I2C SCL, 4 devices","I2C1_SCL","Open-drain, 100 kHz, pulled to 5 V",9],
  ["PB7","I2C SDA, 4 devices","I2C1_SDA","Open-drain, 100 kHz, pulled to 5 V",9],
@@ -952,7 +959,7 @@ var SBLK = [
  {id:"LCB",x:1066,y:148,w:160,h:64,t:"I2C LCD B",s:["A0 bridged"],r:"p5",g:["I2C bus"]},
  {id:"U2", x:860,y:233,w:180,h:64,t:"74HCT541",s:["3.3 V to 5 V"],r:"p5",g:["Matrices"]},
  {id:"MX", x:1066,y:233,w:160,h:64,t:"MAX7219 × 16",s:["chains A, B"],r:"p5",g:["Matrices"]},
- {id:"KP", x:860,y:318,w:180,h:64,t:"Keypad 4×4",s:["lit by 4 LEDs"],r:"p5",g:["Keypad"]},
+ {id:"KP", x:860,y:318,w:180,h:64,t:"Keypad 3×4",s:["lit by 4 LEDs"],r:"p5",g:["Keypad"]},
  {id:"SW", x:860,y:403,w:180,h:64,t:"Undo, New Game",s:["active low"],g:["Buttons and pot"]},
  {id:"RV1",x:860,y:488,w:180,h:64,t:"Brightness pot",s:["0 to 3.3 V"],r:"p3",g:["Buttons and pot"]},
  {id:"D1", x:860,y:573,w:180,h:64,t:"RGB LED, buzzer",s:["status"],g:["Status"]},
@@ -970,7 +977,7 @@ var SEDGE = [
  {x1:1040,x2:1066,y:180,k:"i2c",g:["I2C bus"]},
  {x1:690,x2:860,y:265,k:"mx",a:"SPI2, 2 × LOAD",b:"3.3 V logic",pr:"PB12–PB15",g:["Matrices"]},
  {x1:1040,x2:1066,y:265,k:"mx",g:["Matrices"]},
- {x1:690,x2:860,y:350,k:"key",a:"4 rows, 4 columns",b:"8 lines",pr:"PA4 5 7 15 · PB0 1 3 4",g:["Keypad"]},
+ {x1:690,x2:860,y:350,k:"key",a:"4 rows, 3 columns",b:"7 lines",pr:"PA4 5 7 15 · PB0 1 3",g:["Keypad"]},
  {x1:690,x2:860,y:435,k:"inp",a:"2 inputs, pull-up",b:"",pr:"PB5 PB9",g:["Buttons and pot"]},
  {x1:690,x2:860,y:520,k:"inp",a:"ADC1_IN0",b:"",pr:"PA0",g:["Buttons and pot"]},
  {x1:690,x2:860,y:605,k:"stat",a:"3 outputs, TIM3_CH1",b:"",pr:"PA8 9 10 · PA6",g:["Status"]},

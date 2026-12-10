@@ -10,13 +10,14 @@
 
 HAL_StatusTypeDef MX_Init(uint8_t chain);                        /* shutdown off, decode off, scan 8, intensity at cap, blank */
 HAL_StatusTypeDef MX_SetIntensity(uint8_t chain, uint8_t level); /* 0 to 15, clamped to MX_INTENSITY_CAP */
-void MX_SetRow(uint8_t chain, uint8_t module, uint8_t row, uint8_t bits); /* frame buffer only */
+void MX_SetRow(uint8_t chain, uint8_t module, uint8_t row, uint8_t bits); /* frame buffer only. row 0 = top, bit 7 = left column */
 void MX_Fill(uint8_t chain, uint8_t on);                         /* frame buffer only */
 HAL_StatusTypeDef MX_Flush(uint8_t chain);                       /* write the frame buffer to the chain */
 
-/* Measurement only. Lights every LED of every module in the chain at 31/32 duty,
- * ignoring the intensity register. One module draws up to 330 mA in this mode.
- * Use it with a single module fitted, never on a full chain. */
-HAL_StatusTypeDef MX_DisplayTest(uint8_t chain, uint8_t on);
+/* Measurement only. Puts one module into display-test mode: all 64 LEDs at 31/32 duty,
+ * ignoring the intensity register. That module draws up to 330 mA. Every other module in
+ * the chain is written out of test mode in the same transaction, so this is safe on a
+ * pre-chained board. Never loop it over all modules. */
+HAL_StatusTypeDef MX_DisplayTest(uint8_t chain, uint8_t module, uint8_t on);
 
 #endif /* MAX7219_H */

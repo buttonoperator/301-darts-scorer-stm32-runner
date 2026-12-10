@@ -22,6 +22,6 @@
   HT16K33_ShowNumber(DISP2_ADDR, 301);
   LCDI2C_Clear(LCD_A_ADDR);
   LCDI2C_Clear(LCD_B_ADDR);
-  LCDI2C_Print(LCD_A_ADDR, "PLAYER 1   301");
-  LCDI2C_Print(LCD_B_ADDR, "PLAYER 2   301");
+  LCDI2C_Print(LCD_A_ADDR, "PLAYER 1         301");
+  LCDI2C_Print(LCD_B_ADDR, "PLAYER 2         301");
   /* USER CODE END 2 */

@@ -1,14 +1,15 @@
 # 301 Darts Scorer: Wiring Sheet
 
-STM32F103C8T6 Blue Pill breadboard prototype. Project brief v4.8, pin map v2, 2026-11-20.
+STM32F103C8T6 Blue Pill breadboard prototype. Project brief v4.8, pin map v2, 2026-11-20. Parts update 2026-12-10: 3x4 keypad,
+Hosyond 2004 (20x4) I2C LCDs, PMD Way eight-module MAX7219 boards.
 Logic is 3.3 V at the MCU. The I2C bus runs at 5 V logic. The MAX7219 lines pass through a
 74HCT541 to reach 5 V levels. Power is a 5 V regulated adapter on a barrel jack.
 
 Verification state: PA13, PA14 and PC13 are verified on hardware (on USB power, 2026-10-11).
 Every other connection is unverified until its bring-up step passes. The Blue Pill header order
-and AMS1117 pin order were read from the silkscreen on 2026-11-14. The keypad connector order,
-the LCD backpack header order and the MAX7219 module header order are not confirmed against the
-parts in hand.
+and AMS1117 pin order were read from the silkscreen on 2026-11-14. The keypad connector order is
+taken from the maker key chart and is confirmed by continuity in step 23. The LCD backpack header
+order and the matrix board header order are not confirmed against the parts in hand.
 
 ## 1. Power
 
@@ -20,8 +21,8 @@ parts in hand.
 | F1 pin 2 | TB1 +5V | TB1 is a screw-terminal block, the single distribution point |
 | J4 sleeve (-) | TB1 GND | |
 | TB1 +5V, TB1 GND | Breadboard 5 V and GND rails | 22 AWG pair |
-| TB1 +5V, TB1 GND | Matrix chain A module 0 VCC, GND | Own 22 AWG pair. C4, 470 to 1000 uF, at the module input |
-| TB1 +5V, TB1 GND | Matrix chain B module 0 VCC, GND | Own 22 AWG pair. C5, 470 to 1000 uF, at the module input |
+| TB1 +5V, TB1 GND | Matrix board A input header VCC, GND | Own 22 AWG pair. C4, 470 to 1000 uF, at the input header |
+| TB1 +5V, TB1 GND | Matrix board B input header VCC, GND | Own 22 AWG pair. C5, 470 to 1000 uF, at the input header |
 | 5 V rail | D6 anode | D6 is a 1N5819 |
 | D6 cathode (band) | Blue Pill 5V pin | Net BP_5V. Keeps the adapter from back-feeding a computer over USB |
 | 5 V rail | AMS1117-3.3 module VIN | Pins VIN, OUT, GND left to right, component side facing, pins down |
@@ -64,7 +65,7 @@ is about 2.3 A for the board.
 | PB0 | Keypad column 1 | GPIO_Input | Pull-up |
 | PB1 | Keypad column 2 | GPIO_Input | Pull-up |
 | PB3 | Keypad column 3 | GPIO_Input | Pull-up, requires JTAG released |
-| PB4 | Keypad column 4 | GPIO_Input | Pull-up, requires JTAG released |
+| PB4 | Spare (keypad column 4 before the 3x4 keypad) | Unused | Released by Serial Wire |
 | PB5 | Undo button | GPIO_Input | Pull-up, active low |
 | PB6 | I2C SCL, 4 devices | I2C1_SCL | 100 kHz, bus pulled to 5 V |
 | PB7 | I2C SDA, 4 devices | I2C1_SDA | 100 kHz, bus pulled to 5 V |
@@ -100,8 +101,8 @@ Unavailable: PB2 (BOOT1), PC14 and PC15 (32.768 kHz crystal), PD0 and PD1 (HSE c
 |---|---|---|---|
 | DS1, HT16K33 backpack | 0x70 | VIN and VIO on 5 V | 10 kohm |
 | DS2, HT16K33 backpack | 0x71, A0 bridged | VIN and VIO on 5 V | 10 kohm |
-| LCD A, PCF8574 backpack | 0x27 (PCF8574) or 0x3F (PCF8574A) | VCC on 5 V | Measure |
-| LCD B, PCF8574 backpack | LCD A minus 1, A0 bridged | VCC on 5 V | Measure |
+| LCD A, Hosyond 2004, PCF8574 backpack | 0x27 (PCF8574) or 0x3F (PCF8574A) | VCC on 5 V | Measure |
+| LCD B, Hosyond 2004, PCF8574 backpack | LCD A minus 1, A0 bridged | VCC on 5 V | Measure |
 
 | Module pin | Connects to |
 |---|---|
@@ -115,14 +116,17 @@ The PCF8574 needs a high of at least 0.7 x VCC (3.5 V on 5 V). Pull the bus to 5
 PB7 are 5 V tolerant. Total pull-up on each line must stay at or above about 1.7 kohm. Two 10 kohm
 plus two 4.7 kohm gives about 1.9 kohm.
 
+The LCDs are 20 columns by 4 rows. DDRAM row starts: 0x00, 0x40, 0x14, 0x54 (`lcd_i2c.c`).
+The listing gives address 0x27 and a 5 V supply. The backpack backlight jumper must be fitted.
+
 ## 5. MAX7219 matrices through the 74HCT541
 
 | Signal | MCU pin | 74HCT541 input | 74HCT541 output | Destination |
 |---|---|---|---|---|
-| CLK | PB13 | A1, pin 2 | Y1, pin 18 | Chain A and chain B module 0 CLK |
-| DIN | PB15 | A2, pin 3 | Y2, pin 17 | Chain A and chain B module 0 DIN |
-| LOAD A | PB12 | A3, pin 4 | Y3, pin 16 | Chain A module 0 CS |
-| LOAD B | PB14 | A4, pin 5 | Y4, pin 15 | Chain B module 0 CS |
+| CLK | PB13 | A1, pin 2 | Y1, pin 18 | Chain A and chain B board input CLK |
+| DIN | PB15 | A2, pin 3 | Y2, pin 17 | Chain A and chain B board input DIN |
+| LOAD A | PB12 | A3, pin 4 | Y3, pin 16 | Board A input CS |
+| LOAD B | PB14 | A4, pin 5 | Y4, pin 15 | Board B input CS |
 
 | Part | Pin | Connects to |
 |---|---|---|
@@ -130,20 +134,32 @@ plus two 4.7 kohm gives about 1.9 kohm.
 | 74HCT541 | 10 (GND), 1 (OE1), 19 (OE2), 6 to 9 (A5 to A8) | GND rail |
 | 74HCT541 | 11 to 14 (Y8 to Y5) | Open |
 
-Module input header order assumed VCC, GND, DIN, CS, CLK. Confirm on the part in hand. Modules 1
-to 7 join through each module's own output-to-input header. Module 0 is the one wired to the
-buffer.
+Each chain is one PMD Way eight-module board (SKU 31587219), pre-chained, headers supplied loose.
+Solder the header at the input (DIN) end. Input header order assumed VCC, GND, DIN, CS, CLK; the
+listing does not state it. Read the silkscreen on the board in hand. Module 0 is the module at the
+input header. All eight modules draw through that header. Module LED orientation is set by
+MX_DIGIT_IS_COLUMN, MX_FLIP_X and MX_FLIP_Y in `board.h` (default assumes the FC-16 layout) and
+is confirmed by the glyph check in step 19.
 
 The buffer must be the HCT family. The MAX7219 needs a high of at least 3.5 V.
 
 ## 6. Keypad and lighting
 
-| Keypad lead | MCU pin |
-|---|---|
-| R1, R2, R3, R4 (tail pins 1 to 4, generic convention) | PA4, PA5, PA7, PA15 |
-| C1, C2, C3, C4 (tail pins 5 to 8, generic convention) | PB0, PB1, PB3, PB4 |
+3x4 keypad, 7-pin tail. Tail order decoded from the maker key chart, 2026-12-10.
 
-The tail order is not confirmed on the keypad in hand. All eight lines are GPIO, so a different order is a firmware change.
+| Tail pin | Line | Keys | MCU pin |
+|---|---|---|---|
+| 1 | C2 | 2 5 8 0 | PB1 |
+| 2 | R1 | 1 2 3 | PA4 |
+| 3 | C1 | 1 4 7 * | PB0 |
+| 4 | R4 | * 0 # | PA15 |
+| 5 | C3 | 3 6 9 # | PB3 |
+| 6 | R3 | 7 8 9 | PA7 |
+| 7 | R2 | 4 5 6 | PA5 |
+
+Confirm every key by continuity before wiring: 1 = 2+3, 2 = 1+2, 3 = 2+5, 4 = 3+7, 5 = 1+7,
+6 = 5+7, 7 = 3+6, 8 = 1+6, 9 = 5+6, * = 3+4, 0 = 1+4, # = 4+5. All seven lines are GPIO, so a
+different order is a `board.h` change. The keypad has no A to D keys.
 
 Lighting: four LEDs (D2 to D5), each with its own series resistor (R7 to R10) from the 5 V
 rail to the anode, cathode to GND. Always on. White LEDs with 220 ohm, about 8 to 9 mA per LED.

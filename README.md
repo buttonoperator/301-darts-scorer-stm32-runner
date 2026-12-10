@@ -1,8 +1,8 @@
 # 301 Darts Scorer: STM32 Build Runner
 
 An interactive, single-file bring-up guide for a breadboard darts scorer powered by a 5 V adapter:
-an STM32F103C8T6 Blue Pill, two HT16K33 seven-segment backpacks and two PCF8574 LCDs on one 5 V I2C
-bus, two chains of eight MAX7219 8x8 matrices for Cricket marks behind a 74HCT541 buffer, a 4x4
+an STM32F103C8T6 Blue Pill, two HT16K33 seven-segment backpacks and two 20x4 PCF8574 LCDs on one 5 V I2C
+bus, two eight-module MAX7219 8x8 boards for Cricket marks behind a 74HCT541 buffer, a 3x4
 keypad with LED lighting, an RGB status LED, a passive buzzer, and PWM audio through a PAM8403
 amplifier with a switched 3.5 mm line output. It scores 301, 501 or Cricket for one to four players.
 Matches project brief v4.8.
@@ -30,8 +30,8 @@ directly to use it at the bench without a network.
 | 1 | Power | Adapter center positive, 4.75 to 5.25 V and 3.14 to 3.47 V |
 | 2 | MCU core | PC13 blinks at 1 Hz, breakpoint halts |
 | 3 | I2C bus | Pull-ups at or above 1.7 kohm total, scan finds 4 addresses, both LCDs and both displays work, display current recorded |
-| 4 | Matrices | One-module current recorded, module order correct on both chains, 4.75 V or more at module 7 |
-| 5 | Keypad and lighting | 16 of 16 keys, one event per press |
+| 4 | Matrices | One-module current recorded, module order correct on both chains, 4.75 V or more at each board's output header |
+| 5 | Keypad and lighting | 12 of 12 keys, one event per press |
 | 6 | Buttons and pot | Active-low read, ADC sweeps 0 to 4095 |
 | 7 | Status | Three LED colors, three buzzer tones |
 | 8 | Audio | Clean tone, 5 V rail at or above 4.75 V, speaker mutes with a plug in J5 |
@@ -47,8 +47,9 @@ directly to use it at the bench without a network.
 | Power, I2C LCDs, matrices, 3.5 mm jack | New in brief v4.6. Not yet built |
 | Firmware in `firmware/` | Syntax-checked on a host compiler against a stub HAL header. Not yet built with ARM GCC or run on hardware, except the blink and I2C scan logic |
 | Blue Pill header order, AMS1117 module pin order | Read from the silkscreen, 2026-11-14 |
-| Keypad connector order | Generic convention assumed. Not confirmed against the part in hand |
-| LCD backpack and MAX7219 module header orders | Common-module convention assumed. Not confirmed against the parts in hand |
+| Keypad connector order | 3x4 keypad, from the maker key chart (2026-12-10). Confirmed by continuity at step 23 |
+| LCD backpack and matrix board header orders | Common-module convention assumed. Not confirmed against the parts in hand |
+| Matrix board LED orientation | FC-16 layout assumed in `board.h`. Set by the glyph check at step 19 |
 
 The page lists the remaining open items in its last drawer.
 
@@ -87,9 +88,9 @@ the page and in [`WIRING.md`](WIRING.md).
 |---|---|
 | `board.h`, `board.c` | Pin names from the pin map, microsecond busy-wait |
 | `ht16k33.h`, `ht16k33.c` | Seven-segment backpack driver on I2C1 |
-| `lcd_i2c.h`, `lcd_i2c.c` | HD44780 through a PCF8574 I2C backpack, two LCDs by address |
-| `max7219.h`, `max7219.c` | Two MAX7219 chains on SPI2 with a frame buffer and an intensity cap |
-| `keypad.h`, `keypad.c` | Matrix scan with a 300 ms event lockout |
+| `lcd_i2c.h`, `lcd_i2c.c` | HD44780 through a PCF8574 I2C backpack, 20x4, two LCDs by address |
+| `max7219.h`, `max7219.c` | Two MAX7219 chains on SPI2 with a frame buffer, an intensity cap, a module orientation transform and a single-module display test |
+| `keypad.h`, `keypad.c` | 3x4 matrix scan with a 300 ms event lockout |
 | `inputs.h`, `inputs.c` | Undo and New Game buttons, ADC read, brightness pot |
 | `status.h`, `status.c` | RGB LED, buzzer tones on TIM3 |
 | `audio.h`, `audio.c` | Sine tone through a 64 kHz PWM carrier on TIM4, with a volume cap |

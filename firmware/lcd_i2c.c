@@ -61,7 +61,7 @@ HAL_StatusTypeDef LCDI2C_Init(uint8_t addr)
     write_nibble(addr, 0x30U, 0); HAL_Delay(1);
     write_nibble(addr, 0x20U, 0); HAL_Delay(1);
 
-    write_byte(addr, 0x28U, 0);             /* 4-bit, 2 lines, 5x8 font */
+    write_byte(addr, 0x28U, 0);             /* 4-bit, 2-line mode (also drives 4-row panels), 5x8 font */
     write_byte(addr, 0x08U, 0);             /* display off */
     LCDI2C_Clear(addr);
     write_byte(addr, 0x06U, 0);             /* entry mode: increment, no shift */
@@ -75,9 +75,19 @@ HAL_StatusTypeDef LCDI2C_Clear(uint8_t addr)
     return st;
 }
 
+/* DDRAM start address of each display row. A 20 x 4 panel is wired as two 40-character
+ * lines folded in half: row 2 continues row 0 at 0x14, row 3 continues row 1 at 0x54. */
+static const uint8_t row_base[4] = {0x00U, 0x40U, 0x14U, 0x54U};
+
 HAL_StatusTypeDef LCDI2C_SetCursor(uint8_t addr, uint8_t row, uint8_t col)
 {
-    return write_byte(addr, (uint8_t)(0x80U | ((row ? 0x40U : 0x00U) + (col & 0x0FU))), 0);
+    if (row >= LCD_ROWS) {
+        row = (uint8_t)(LCD_ROWS - 1U);
+    }
+    if (col >= LCD_COLS) {
+        col = (uint8_t)(LCD_COLS - 1U);
+    }
+    return write_byte(addr, (uint8_t)(0x80U | (row_base[row] + col)), 0);
 }
 
 HAL_StatusTypeDef LCDI2C_PutChar(uint8_t addr, char c)

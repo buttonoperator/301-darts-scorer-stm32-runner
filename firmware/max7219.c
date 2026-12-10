@@ -5,7 +5,9 @@
  * CLK and DIN are shared by both chains. The MAX7219 shifts on every CLK edge
  * whatever the state of LOAD, so the idle chain shifts garbage but never
  * latches it, because its LOAD line stays high. Every write therefore covers
- * all modules of one chain. */
+ * all modules of one chain.
+ * On a pre-chained multi-module board (PMD Way 8-module) module 0 is the module at the
+ * board's input header. */
 #include "max7219.h"
 
 #define REG_NOOP        0x00U
@@ -95,21 +97,48 @@ void MX_Fill(uint8_t chain, uint8_t on)
     }
 }
 
+/* Frame buffer convention: fb[chain][module][y] holds row y (0 = top), bit 7 = column 0
+ * (left). The transform below maps that to the LED wiring set in board.h. */
+static uint8_t pixel(uint8_t chain, uint8_t m, uint8_t x, uint8_t y)
+{
+    if (MX_FLIP_X) {
+        x = (uint8_t)(7U - x);
+    }
+    if (MX_FLIP_Y) {
+        y = (uint8_t)(7U - y);
+    }
+    return (uint8_t)((fb[chain][m][y] >> (7U - x)) & 1U);
+}
+
+static uint8_t digit_data(uint8_t chain, uint8_t m, uint8_t d)
+{
+    uint8_t v = 0;
+    for (uint8_t i = 0; i < 8U; i++) {
+        uint8_t on = MX_DIGIT_IS_COLUMN ? pixel(chain, m, d, i) : pixel(chain, m, i, d);
+        v |= (uint8_t)(on << (7U - i));
+    }
+    return v;
+}
+
 HAL_StatusTypeDef MX_Flush(uint8_t chain)
 {
     uint8_t data[MX_MODULES];
     HAL_StatusTypeDef st = HAL_OK;
 
-    for (uint8_t r = 0; r < 8U && st == HAL_OK; r++) {
+    for (uint8_t d = 0; d < 8U && st == HAL_OK; d++) {
         for (uint8_t m = 0; m < MX_MODULES; m++) {
-            data[m] = fb[chain][m][r];
+            data[m] = digit_data(chain, m, d);
         }
-        st = write_all(chain, (uint8_t)(REG_DIGIT0 + r), data);
+        st = write_all(chain, (uint8_t)(REG_DIGIT0 + d), data);
     }
     return st;
 }
 
-HAL_StatusTypeDef MX_DisplayTest(uint8_t chain, uint8_t on)
+HAL_StatusTypeDef MX_DisplayTest(uint8_t chain, uint8_t module, uint8_t on)
 {
-    return write_same(chain, REG_TEST, on ? 0x01U : 0x00U);
+    uint8_t data[MX_MODULES];
+    for (uint8_t m = 0; m < MX_MODULES; m++) {
+        data[m] = (on && m == module) ? 0x01U : 0x00U;   /* every other module stays out of test */
+    }
+    return write_all(chain, REG_TEST, data);
 }
