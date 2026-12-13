@@ -597,7 +597,7 @@ footer button{font:500 12px var(--mono);padding:6px 11px}
           <tr><td>LCD in hand</td><td>2004 with a PCF8574T I2C backpack, confirmed on sheet row 44.</td></tr>
           <tr><td>Matrix current</td><td>Unmeasured. The intensity cap stays at 0x03 until row 43 is measured.</td></tr>
           <tr><td>Display current</td><td>Unmeasured on 5 V. The estimate is about 230 mA for both displays at full segments.</td></tr>
-          <tr><td>Keypad connector</td><td>10-pin header, passive matrix. Seller schematic: 1 NC, 2 to 5 COL1 to COL4, 6 to 9 ROW1 to ROW4, 10 NC. Confirm with one key (key 1 closes pins 2 and 6). The carrier J2 is now a 1x10, pin for pin with the module (Altium 2026-12-13), so a straight 10-wire cable fits.</td></tr>
+          <tr><td>Keypad connector</td><td>10-pin header, passive matrix. Seller schematic: 1 NC, 2 to 5 COL1 to COL4, 6 to 9 ROW1 to ROW4, 10 NC. Key 1 closing pins 2 and 6 confirmed on the module (2026-12-13). The carrier J2 is now a 1x10, pin for pin with the module (Altium 2026-12-13), so a straight 10-wire cable fits.</td></tr>
           <tr><td>Carrier board</td><td>Altium schematic updated 2026-12-12 to this design. Footprints for J1, J4, J5, MX1, MX2 and C4, and the MF-R300 fuse hole size, wait for the measurements.</td></tr>
           <tr><td>Firmware</td><td>The drivers on this page are not yet built with ARM GCC or run on hardware. Each is verified when its step passes.</td></tr>
           <tr><td>Keypad lighting control</td><td>The LEDs are always on. No pin is assigned.</td></tr>
@@ -719,7 +719,7 @@ var STEPS = [
   fk:"Check", f:"Text is correct on all four rows and stable across five power cycles."},
 
  /* 20 */ {g:"Keypad", t:"Wire the keypad module", w:"8 wires",
-  d:"Rows are outputs that idle high. Columns are inputs with internal pull-ups. The module header has 10 pins, numbered 1 to 10 from the left with the keys facing you. Pins 1 and 10 are not connected (seller schematic, saved in the 301 score board folder). Confirm one key first: hold key 1 and check for continuity between pins 2 and 6.",
+  d:"Rows are outputs that idle high. Columns are inputs with internal pull-ups. The module header has 10 pins, numbered 1 to 10 from the left with the keys facing you. Pins 1 and 10 are not connected (seller schematic, saved in the 301 score board folder). Key 1 closing pins 2 and 6 was confirmed on the module in hand (2026-12-13).",
   W:[["KP pin 6 (ROW1)","Blue Pill PA4"],["KP pin 7 (ROW2)","Blue Pill PA5"],["KP pin 8 (ROW3)","Blue Pill PA7"],["KP pin 9 (ROW4)","Blue Pill PA15"],["KP pin 2 (COL1)","Blue Pill PB0"],["KP pin 3 (COL2)","Blue Pill PB1"],["KP pin 4 (COL3)","Blue Pill PB3"],["KP pin 5 (COL4)","Blue Pill PB4"],["KP pins 1 and 10","not connected"]],
   P:["KP.*","BP.PA4","BP.PA5","BP.PA7","BP.PA15","BP.PB0","BP.PB1","BP.PB3","BP.PB4"],
   fk:"Watch", fw:1, f:"PA15, PB3 and PB4 are JTAG pins at reset. They work as GPIO only with SYS Debug set to Serial Wire. If the module has an IC on the back, stop: it is not a passive matrix."},

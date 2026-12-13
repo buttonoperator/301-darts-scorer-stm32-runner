@@ -146,7 +146,7 @@ The contrast pot is on the backpack.
 ## 7. Keypad and lighting
 
 PMD Way 16 Key Keypad Module, 10-pin header, numbered 1 to 10 from the left with the keys
-facing you. Order from the seller schematic. Confirm one key first: key 1 closes pins 2 and 6.
+facing you. Order from the seller schematic. Key 1 closing pins 2 and 6 confirmed on the module (2026-12-13).
 
 | Keypad pin | Line | MCU pin |
 |---|---|---|
