@@ -597,7 +597,7 @@ footer button{font:500 12px var(--mono);padding:6px 11px}
           <tr><td>LCD in hand</td><td>2004 with a PCF8574T I2C backpack, confirmed on sheet row 44.</td></tr>
           <tr><td>Matrix current</td><td>Unmeasured. The intensity cap stays at 0x03 until row 43 is measured.</td></tr>
           <tr><td>Display current</td><td>Unmeasured on 5 V. The estimate is about 230 mA for both displays at full segments.</td></tr>
-          <tr><td>Keypad connector</td><td>10-pin header, passive matrix. Seller schematic: 1 NC, 2 to 5 COL1 to COL4, 6 to 9 ROW1 to ROW4, 10 NC. Confirm with one key (key 1 closes pins 2 and 6). The carrier J2 is still a 1x8 with rows on 1 to 4; its change is open.</td></tr>
+          <tr><td>Keypad connector</td><td>10-pin header, passive matrix. Seller schematic: 1 NC, 2 to 5 COL1 to COL4, 6 to 9 ROW1 to ROW4, 10 NC. Confirm with one key (key 1 closes pins 2 and 6). The carrier J2 is now a 1x10, pin for pin with the module (Altium 2026-12-13), so a straight 10-wire cable fits.</td></tr>
           <tr><td>Carrier board</td><td>Altium schematic updated 2026-12-12 to this design. Footprints for J1, J4, J5, MX1, MX2 and C4, and the MF-R300 fuse hole size, wait for the measurements.</td></tr>
           <tr><td>Firmware</td><td>The drivers on this page are not yet built with ARM GCC or run on hardware. Each is verified when its step passes.</td></tr>
           <tr><td>Keypad lighting control</td><td>The LEDs are always on. No pin is assigned.</td></tr>
