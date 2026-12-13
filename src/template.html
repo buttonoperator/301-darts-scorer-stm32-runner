@@ -302,12 +302,12 @@ footer button{font:500 12px var(--mono);padding:6px 11px}
   backpacks show the scores, two eight-MAX7219 LED matrix boards behind a 74HCT541 buffer show messages,
   a 2004 LCD on its own I2C bus shows names and status, a 16-key keypad module takes input, and a 3.5 mm
   line-out jack carries the callouts to a powered speaker. A 5 V 4 A adapter powers everything.</p>
-  <p class="lede">This page is the bring-up sequence. It walks 31 steps in ten stages, one subsystem at a
+  <p class="lede">This page is the bring-up sequence. It walks 30 steps in ten stages, one subsystem at a
   time, and lights the exact pins for the step in progress. Each stage ends in a measured pass
   criterion before the next subsystem is connected.</p>
   <div class="specs">
     <span>STM32F103C8T6</span><span>72 MHz</span><span>3.3 V logic</span><span>10 stages</span>
-    <span>31 steps</span><span>pin map v2</span><span>5 V 4 A adapter</span><span>firmware included</span>
+    <span>30 steps</span><span>pin map v2</span><span>5 V 4 A adapter</span><span>firmware included</span>
   </div>
 </header>
 
@@ -391,7 +391,7 @@ footer button{font:500 12px var(--mono);padding:6px 11px}
     <div id="psys" hidden>
       <div class="frame" tabindex="0" aria-label="System diagram, scrollable">
         <svg id="sys" class="step" viewBox="0 0 1240 770" xmlns="http://www.w3.org/2000/svg" role="img"
-             aria-label="System diagram: the 5 V adapter and ST-Link feed the Blue Pill, which drives two I2C displays, the 2004 LCD on I2C2, two MAX7219 matrix boards through a 74HCT541, the keypad, buttons, brightness pot, RGB LED, buzzer and the line-out audio chain"></svg>
+             aria-label="System diagram: the 5 V adapter and ST-Link feed the Blue Pill, which drives two I2C displays, the 2004 LCD on I2C2, two MAX7219 matrix boards through a 74HCT541, the keypad, brightness pot, RGB LED, buzzer and the line-out audio chain"></svg>
       </div>
     </div>
   </div>
@@ -415,6 +415,7 @@ footer button{font:500 12px var(--mono);padding:6px 11px}
         <tbody>
           <tr><td class="m">PA11, PA12</td><td>USB D&minus; and D+. Reserved for a future virtual COM port. A USB data link needs a VBUS diode or a VBUS-cut cable, because the adapter feeds the 5V pin.</td></tr>
           <tr><td class="m">PA1, PA2, PA3</td><td>Spare. There is no ESP32 in this build.</td></tr>
+          <tr><td class="m">PB5, PB9</td><td>Spare. The Undo and New Game buttons were removed on 2026-12-13; the keypad does all game control.</td></tr>
           <tr><td class="m">PB2</td><td>BOOT1. Left unused to avoid boot-mode side effects.</td></tr>
           <tr><td class="m">PC14, PC15</td><td>32.768 kHz crystal footprint on the Blue Pill.</td></tr>
           <tr><td class="m">PD0, PD1</td><td>HSE crystal. Not broken out on the headers.</td></tr>
@@ -525,7 +526,7 @@ footer button{font:500 12px var(--mono);padding:6px 11px}
           <tr><td>Score displays</td><td>2&times; Adafruit 1.2 in 4-digit 7-segment, HT16K33 I2C backpack</td><td class="m">VIN 5 V, VIO 3.3 V</td></tr>
           <tr><td>LED matrix</td><td>2&times; PMD Way Eight MAX7219 8&times;8 board (SKU 31587219), 74HCT541 (DIP-20) with C3 0.1 &micro;F at pin 20</td><td class="m">5 V</td></tr>
           <tr><td>Text display</td><td>2004 character LCD with PCF8574 I2C backpack</td><td class="m">5 V</td></tr>
-          <tr><td>Input</td><td>PMD Way 16-key keypad module, 2 tactile buttons, 10 k&Omega; linear pot</td><td class="m">3.3 V logic</td></tr>
+          <tr><td>Input</td><td>PMD Way 16-key keypad module (all game control, including Undo and New Game), 10 k&Omega; linear pot</td><td class="m">3.3 V logic</td></tr>
           <tr><td>Keypad lighting</td><td>4 white LEDs (D2 to D5), 4 &times; 220 &Omega; (R7 to R10)</td><td class="m">5 V</td></tr>
           <tr><td>Status</td><td>RGB LED, common cathode, 3 resistors. Passive piezo buzzer.</td><td class="m">3.3 V logic</td></tr>
           <tr><td>Audio</td><td>R4 1 k&Omega;, C1 0.1 &micro;F (KEMET C320C104K5R5TA), C2 1 &micro;F (KEMET C330C105K5R5TA), R5 and R6 10 k&Omega;, J4 Same Sky SJ1-3524N 3.5 mm jack</td><td class="m">signal</td></tr>
@@ -579,7 +580,7 @@ footer button{font:500 12px var(--mono);padding:6px 11px}
           <tr><td>LED matrix</td><td>All-on test at the cap, checkerboard, current per board</td><td class="m">all lit, current recorded</td></tr>
           <tr><td>LCD</td><td>I2C2 scan, text on four rows across power cycles</td><td class="m">one address, stable text</td></tr>
           <tr><td>Keypad</td><td>All 16 keys, one event per press</td><td class="m">16 of 16, 300 ms debounce</td></tr>
-          <tr><td>Buttons and pot</td><td>Active-low read, ADC sweep</td><td class="m">0 to 4095, monotonic</td></tr>
+          <tr><td>Pot</td><td>ADC sweep</td><td class="m">0 to 4095, monotonic</td></tr>
           <tr><td>Status</td><td>Each LED channel, three buzzer tones</td><td class="m">3 colors, 3 tones</td></tr>
           <tr><td>Audio</td><td>Tone into a powered speaker on the jack</td><td class="m">clean tone</td></tr>
         </tbody>
@@ -600,6 +601,7 @@ footer button{font:500 12px var(--mono);padding:6px 11px}
           <tr><td>Keypad connector</td><td>10-pin header, passive matrix. Seller schematic: 1 NC, 2 to 5 COL1 to COL4, 6 to 9 ROW1 to ROW4, 10 NC. Key 1 closing pins 2 and 6 confirmed on the module (2026-12-13). The carrier J2 is now a 1x10, pin for pin with the module (Altium 2026-12-13), so a straight 10-wire cable fits.</td></tr>
           <tr><td>Carrier board</td><td>Altium schematic updated 2026-12-12 to this design. Footprints for J1, J4, J5, MX1, MX2 and C4, and the MF-R300 fuse hole size, wait for the measurements.</td></tr>
           <tr><td>Firmware</td><td>The drivers on this page are not yet built with ARM GCC or run on hardware. Each is verified when its step passes.</td></tr>
+          <tr><td>Undo and New Game keys</td><td>The two tactile buttons were removed on 2026-12-13; the keypad does all game control. Which keys act as Undo and New Game is not yet assigned in the requirements.</td></tr>
           <tr><td>Keypad lighting control</td><td>The LEDs are always on. No pin is assigned.</td></tr>
           <tr><td>Computer opponent</td><td>Difficulty design is not scoped. It does not block hardware bring-up.</td></tr>
         </tbody>
@@ -733,45 +735,40 @@ var STEPS = [
   P:["KL.*"],
   fk:"Check", f:"Each LED draws about 8 to 9 mA through 220 Ω. All four light, and the 5 V rail stays in tolerance."},
 
- /* 23 */ {g:"Buttons and pot", t:"Wire the Undo and New Game buttons", c:["steps/inputs_test.c", "inputs.h", "inputs.c"], w:"4 connections",
-  d:"Each button switches its pin to ground. The internal pull-up holds the pin high when the button is open.",
-  W:[["SW1 (Undo), one side","Blue Pill PB5"],["SW1, other side","GND rail"],["SW2 (New Game), one side","Blue Pill PB9"],["SW2, other side","GND rail"]],
-  P:["SW.*","BP.PB5","BP.PB9"],
-  fk:"Check", f:"Each pin reads 1 released and 0 pressed in the debugger."},
- /* 24 */ {g:"Buttons and pot", t:"Wire the brightness pot", c:["steps/inputs_test.c", "inputs.h", "inputs.c"], w:"3 connections, Blue Pill 3.3 pin",
+ /* 23 */ {g:"Pot", t:"Wire the brightness pot", c:["steps/inputs_test.c", "inputs.h", "inputs.c"], w:"3 connections, Blue Pill 3.3 pin",
   d:"Pot ends to the Blue Pill 3.3 pin and ground, wiper to PA0. Enable ADC1 channel IN0 with the ADC prescaler at /6.",
   W:[["RV1 end","Blue Pill 3.3 pin"],["RV1 wiper","Blue Pill PA0"],["RV1 other end","GND rail"]],
   P:["RV1.*","BP.PA0","BP.3V3b"],
   fk:"Watch", fw:1, f:"The pot is fed from the Blue Pill 3.3 pin so the wiper cannot exceed the MCU supply. Never use the 5 V rail. PA0 in analog mode is not 5 V tolerant."},
 
- /* 25 */ {g:"Status", t:"Wire the RGB LED", c:["steps/status_test.c", "status.h", "status.c"], w:"3 resistors, 4 connections",
+ /* 24 */ {g:"Status", t:"Wire the RGB LED", c:["steps/status_test.c", "status.h", "status.c"], w:"3 resistors, 4 connections",
   d:"Common cathode to ground. One series resistor per channel, 220 to 330 Ω, between each MCU pin and its anode. Identify the common lead on the part in hand with the meter diode test.",
   W:[["Blue Pill PA8","R1, then red anode"],["Blue Pill PA9","R2, then green anode"],["Blue Pill PA10","R3, then blue anode"],["Common cathode","GND rail"]],
   P:["D1.*","BP.PA8","BP.PA9","BP.PA10"],
   fk:"Check", f:"Each channel lights alone when its pin is driven high. If green or blue is dim, reduce that resistor to 100 to 150 Ω."},
- /* 26 */ {g:"Status", t:"Wire the passive buzzer", c:["steps/status_test.c", "status.h", "status.c"], w:"2 connections",
+ /* 25 */ {g:"Status", t:"Wire the passive buzzer", c:["steps/status_test.c", "status.h", "status.c"], w:"2 connections",
   d:"Buzzer positive to PA6, negative to ground. Enable TIM3 channel 1 as PWM with prescaler 71. A passive piezo needs a driven frequency. A DC level produces one click.",
   W:[["BZ1 +","Blue Pill PA6"],["BZ1 −","GND rail"]],
   P:["BZ1.*","BP.PA6"],
   fk:"Check", f:"Three distinct tones play, one each for score, bust and checkout."},
 
- /* 27 */ {g:"Audio", t:"Build the RC low-pass filter", w:"R4 and C1",
+ /* 26 */ {g:"Audio", t:"Build the RC low-pass filter", w:"R4 and C1",
   d:"PB8 drives R4, 1 kΩ. The far end of R4 is the filtered node. C1, 0.1 µF ceramic (KEMET C320C104K5R5TA), runs from that node to ground.",
   y:"The timer output is a PWM carrier. The filter removes the carrier and leaves the audio. The corner frequency is about 1.6 kHz with these values and is tuned by ear.",
   W:[["Blue Pill PB8","R4 pin 1"],["R4 pin 2","C1 pin 1 (filtered node)"],["C1 pin 2","GND rail"]],
   P:["BP.PB8","FLT.R4.1","FLT.R4.2","FLT.C1.1","FLT.C1.2"]},
- /* 28 */ {g:"Audio", t:"Couple into the 3.5 mm line-out jack", w:"C2, R5, R6, J4",
+ /* 27 */ {g:"Audio", t:"Couple into the 3.5 mm line-out jack", w:"C2, R5, R6, J4",
   d:"C2 blocks DC from the filtered node. R5 and R6, 10 kΩ each, feed the mono signal to the jack tip and ring. The sleeve is ground. Same Sky SJ1-3524N pins: 1 sleeve, 2 tip, 3 ring; the tip switch (10) is unused.",
   y:"The speaker and the PAM8403 are removed. The jack is a line-level output for a powered speaker. It is too weak to drive headphones directly.",
   W:[["Filtered node","C2 pin 1"],["C2 pin 2","R5 pin 1 and R6 pin 1"],["R5 pin 2","J4 tip (pin 2)"],["R6 pin 2","J4 ring (pin 3)"],["J4 sleeve (pin 1)","GND rail"]],
   P:["FLT.C2.1","FLT.C2.2","FLT.R5.1","FLT.R5.2","FLT.R6.1","FLT.R6.2","JACK.*"],
   fk:"Watch", fw:1, f:"C2 is 1 µF ceramic (KEMET C330C105K5R5TA). A capacitor marked 102 is 1000 pF and passes almost no audio."},
- /* 29 */ {g:"Audio", t:"Play a tone into a powered speaker", c:["steps/audio_test.c", "audio.h", "audio.c"], w:"Firmware, powered speaker on J4",
+ /* 28 */ {g:"Audio", t:"Play a tone into a powered speaker", c:["steps/audio_test.c", "audio.h", "audio.c"], w:"Firmware, powered speaker on J4",
   d:"Enable TIM4 channel 3 as PWM with prescaler 0, and enable the TIM4 global interrupt. The driver runs a 64 kHz carrier and updates the duty at 16 kHz from a sine table. Start at volume 16 and raise it in steps. Set AUDIO_VOL_MAX below the level where the speaker distorts.",
   P:["BP.PB8","JACK.TIP","JACK.RING","JACK.SLEEVE"],
   fk:"Check", f:"Clean tone on the powered speaker. No hum when the matrices are lit."},
 
- /* 30 */ {g:"Integration", t:"Run every subsystem together", w:"All stages passed",
+ /* 29 */ {g:"Integration", t:"Run every subsystem together", w:"All stages passed",
   d:"Power the full prototype. Measure the 5 V bus at the Wagos, the Blue Pill 3.3 pin, and the total adapter current with displays and matrices lit, the LCD on and a tone playing. Then port the game logic from darts_scorer_final.ino, keeping application code inside USER CODE blocks or separate source files.",
   P:[],
   fk:"Check", f:"5 V bus and 3.3 pin stay in tolerance under full load. Total current stays well below the 3 A fuse hold rating. F1 is fitted. Commit the milestone with the .ioc file, CMakeLists.txt and source together. PCB work starts only after this step passes."}
@@ -787,8 +784,8 @@ var PK = {
         ["PA4","GPIO out","KEY_R1","key"], ["PA5","GPIO out","KEY_R2","key"], ["PA6","TIM3_CH1","BUZZ","stat"], ["PA7","GPIO out","KEY_R3","key"],
         ["PB0","in, PU","KEY_C1","key"], ["PB1","in, PU","KEY_C2","key"], ["PB10","I2C2_SCL","LCD_SCL","i2c"], ["PB11","I2C2_SDA","LCD_SDA","i2c"],
         ["NRST","","open","nc"], ["3V3","","BP_3V3","p3","3V3b"], ["GND","","GND","gnd","GNDc"], ["GND","","GND","gnd","GNDb"]],
-     R:[["3V3","","BP_3V3","p3","3V3a"], ["GND","","GND","gnd","GNDa"], ["5V","in","+5V","p5"], ["PB9","in, PU","BTN_NEW","inp"],
-        ["PB8","TIM4_CH3","AUD_PWM","aud"], ["PB7","I2C1_SDA","I2C_SDA","i2c"], ["PB6","I2C1_SCL","I2C_SCL","i2c"], ["PB5","in, PU","BTN_UNDO","inp"],
+     R:[["3V3","","BP_3V3","p3","3V3a"], ["GND","","GND","gnd","GNDa"], ["5V","in","+5V","p5"], ["PB9","","spare","nc"],
+        ["PB8","TIM4_CH3","AUD_PWM","aud"], ["PB7","I2C1_SDA","I2C_SDA","i2c"], ["PB6","I2C1_SCL","I2C_SCL","i2c"], ["PB5","","spare","nc"],
         ["PB4","in, PU","KEY_C4","key"], ["PB3","in, PU","KEY_C3","key"], ["PA15","GPIO out","KEY_R4","key"], ["PA12","USB D+","reserved","rsv"],
         ["PA11","USB D−","reserved","rsv"], ["PA10","GPIO out","LED_B","stat"], ["PA9","GPIO out","LED_G","stat"], ["PA8","GPIO out","LED_R","stat"],
         ["PB15","SPI2_MOSI","MX_DIN_3V","lcd"], ["PB14","GPIO out","MX_CS2_3V","lcd"], ["PB13","SPI2_SCK","MX_CLK_3V","lcd"], ["PB12","GPIO out","MX_CS1_3V","lcd"]]},
@@ -813,8 +810,6 @@ var PK = {
         ["2","COL1","KEY_C1","key"],["3","COL2","KEY_C2","key"],["4","COL3","KEY_C3","key"],["5","COL4","KEY_C4","key"]]},
  KL:{ref:"D2 to D5", part:"Keypad lighting, always on", kind:"row", note:"Four identical branches. White LEDs, 220 Ω each.",
      P:[["R.1","R7 to R10","+5V","p5"],["R.2","to anode","KL_A","stat"],["A","LED anode","KL_A","stat"],["K","LED cathode","GND","gnd"]]},
- SW:{ref:"SW1, SW2", part:"Undo, New Game", kind:"row",
-     P:[["SW1.1","Undo","BTN_UNDO","inp"],["SW1.2","Undo","GND","gnd"],["SW2.1","New Game","BTN_NEW","inp"],["SW2.2","New Game","GND","gnd"]]},
  RV1:{ref:"RV1", part:"Brightness pot, 10 kΩ", kind:"row",
      P:[["1","end","BP_3V3","p3"],["W","wiper","POT_BRT","inp"],["3","end","GND","gnd"]]},
  D1:{ref:"D1", part:"RGB LED, common cathode", kind:"row", note:"Find the cathode (longest lead) first. Anode colour order varies by maker; swap PA8, PA9, PA10 in board.h if colours come out wrong.",
@@ -833,21 +828,21 @@ var PK = {
      P:[["JACK+","centre pin","VIN_5V","p5"],["F1.1","MF-R300","VIN_5V","p5"],["F1.2","MF-R300","+5V","p5"],["C4+","1000 µF","+5V","p5"],
         ["C4−","1000 µF","GND","gnd"],["JACK−","sleeve","GND","gnd"],["5V bus","Wago 5V-A to C","+5V","p5"],["GND bus","Wago GND-A to C","GND","gnd"]]}
 };
-var PKORDER = ["BP","PWR","STL","DS1","DS2","U2","MX1","MX2","LCD","KP","KL","SW","RV1","D1","BZ1","FLT","JACK"];
+var PKORDER = ["BP","PWR","STL","DS1","DS2","U2","MX1","MX2","LCD","KP","KL","RV1","D1","BZ1","FLT","JACK"];
 
 /* pin table: [pin, function, mode, config, verifying step index or null, alwaysVerified] */
 var PTAB = [
- ["PA0","Brightness pot wiper","ADC1_IN0","Analog",24],
+ ["PA0","Brightness pot wiper","ADC1_IN0","Analog",23],
  ["PA1","Spare","None","Unused",null],
  ["PA2","Spare (no ESP32 in this build)","None","Unused",null],
  ["PA3","Spare (no ESP32 in this build)","None","Unused",null],
  ["PA4","Keypad row 1","GPIO_Output","Push-pull, idle high",21],
  ["PA5","Keypad row 2","GPIO_Output","Push-pull, idle high",21],
- ["PA6","Passive buzzer","TIM3_CH1","PWM",26],
+ ["PA6","Passive buzzer","TIM3_CH1","PWM",25],
  ["PA7","Keypad row 3","GPIO_Output","Push-pull, idle high",21],
- ["PA8","RGB LED red","GPIO_Output","May move to TIM1_CH1",25],
- ["PA9","RGB LED green","GPIO_Output","May move to TIM1_CH2",25],
- ["PA10","RGB LED blue","GPIO_Output","May move to TIM1_CH3",25],
+ ["PA8","RGB LED red","GPIO_Output","May move to TIM1_CH1",24],
+ ["PA9","RGB LED green","GPIO_Output","May move to TIM1_CH2",24],
+ ["PA10","RGB LED blue","GPIO_Output","May move to TIM1_CH3",24],
  ["PA13","SWDIO","SYS_JTMS-SWDIO","Debug = Serial Wire",5],
  ["PA14","SWCLK","SYS_JTCK-SWCLK","Debug = Serial Wire",5],
  ["PA15","Keypad row 4","GPIO_Output","Requires JTAG released",21],
@@ -855,11 +850,9 @@ var PTAB = [
  ["PB1","Keypad column 2","GPIO_Input","Pull-up",21],
  ["PB3","Keypad column 3","GPIO_Input","Pull-up, requires JTAG released",21],
  ["PB4","Keypad column 4","GPIO_Input","Pull-up, requires JTAG released",21],
- ["PB5","Undo button","GPIO_Input","Pull-up, active low",23],
  ["PB6","HT16K33 SCL","I2C1_SCL","Open-drain, 100 kHz",8],
  ["PB7","HT16K33 SDA","I2C1_SDA","Open-drain, 100 kHz",8],
- ["PB8","Audio PWM to line-out jack","TIM4_CH3","PWM, carrier set in the audio stage",29],
- ["PB9","New Game button","GPIO_Input","Pull-up, active low",23],
+ ["PB8","Audio PWM to line-out jack","TIM4_CH3","PWM, carrier set in the audio stage",28],
  ["PB10","LCD backpack SCL","I2C2_SCL","Open-drain, 100 kHz. 5 V tolerant",18],
  ["PB11","LCD backpack SDA","I2C2_SDA","Open-drain, 100 kHz. 5 V tolerant",18],
  ["PB12","Matrix board 1 CS, via 74HCT541","GPIO_Output","Push-pull, initial high",15],
@@ -883,8 +876,7 @@ var SBLK = [
  {id:"U2", x:860,y:205,w:180,h:60,t:"74HCT541",s:["3.3 V to 5 V"],r:"p5",g:["LED matrix"]},
  {id:"MX", x:1066,y:205,w:160,h:60,t:"Matrix ×2",s:["16 × MAX7219"],r:"p5",g:["LED matrix"]},
  {id:"KP", x:860,y:280,w:180,h:60,t:"Keypad module",s:["lit by 4 LEDs"],r:"p5",g:["Keypad"]},
- {id:"SW", x:860,y:355,w:180,h:60,t:"Undo, New Game",s:["active low"],g:["Buttons and pot"]},
- {id:"RV1",x:860,y:430,w:180,h:60,t:"Brightness pot",s:["0 to 3.3 V"],r:"p3",g:["Buttons and pot"]},
+ {id:"RV1",x:860,y:430,w:180,h:60,t:"Brightness pot",s:["0 to 3.3 V"],r:"p3",g:["Pot"]},
  {id:"D1", x:860,y:505,w:180,h:60,t:"RGB LED",s:["3 resistors"],g:["Status"]},
  {id:"BZ1",x:860,y:580,w:180,h:60,t:"Passive buzzer",s:["piezo"],g:["Status"]},
  {id:"FLT",x:860,y:655,w:180,h:60,t:"RC filter",s:["1 kΩ, 0.1 µF"],g:["Audio"]},
@@ -900,8 +892,7 @@ var SEDGE = [
  {x1:690,x2:860,y:235,k:"lcd",a:"SPI2, 2 chip selects",b:"3.3 V logic",pr:"PB12–PB15",g:["LED matrix"]},
  {x1:1040,x2:1066,y:235,k:"lcd",g:["LED matrix"]},
  {x1:690,x2:860,y:310,k:"key",a:"4 rows, 4 columns",b:"8 lines",pr:"PA4 5 7 15 · PB0 1 3 4",g:["Keypad"]},
- {x1:690,x2:860,y:385,k:"inp",a:"2 inputs, pull-up",b:"",pr:"PB5 PB9",g:["Buttons and pot"]},
- {x1:690,x2:860,y:460,k:"inp",a:"ADC1_IN0",b:"",pr:"PA0",g:["Buttons and pot"]},
+ {x1:690,x2:860,y:460,k:"inp",a:"ADC1_IN0",b:"",pr:"PA0",g:["Pot"]},
  {x1:690,x2:860,y:535,k:"stat",a:"3 outputs",b:"",pr:"PA8 PA9 PA10",g:["Status"]},
  {x1:690,x2:860,y:610,k:"stat",a:"TIM3_CH1 PWM",b:"",pr:"PA6",g:["Status"]},
  {x1:690,x2:860,y:685,k:"aud",a:"TIM4_CH3 PWM",b:"",pr:"PB8",g:["Audio"]},
@@ -1018,7 +1009,7 @@ function drawSys(){
 
 /* ------------------------------------------------------------------ app */
 (function(){
-  var KEY = "darts301.runner.v3";
+  var KEY = "darts301.runner.v4";
   var PWS = [280, 340, 420, 520, 640, 800, 1000];
   var SZ = [0.6, 0.8, 1, 1.25, 1.6, 2, 2.6];
   var cur = 0, done = {}, zi = 2, view = "pin", m5 = "", m3 = "", fresh = true;

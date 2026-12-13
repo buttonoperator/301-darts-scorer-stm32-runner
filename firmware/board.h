@@ -30,10 +30,8 @@
 #define KEY_C3_PIN      GPIO_PIN_3
 #define KEY_C4_PIN      GPIO_PIN_4
 
-/* Buttons: inputs, pull-up, active low */
-#define BTN_PORT        GPIOB
-#define BTN_UNDO_PIN    GPIO_PIN_5
-#define BTN_NEW_PIN     GPIO_PIN_9
+/* PB5 and PB9 are spare: the Undo and New Game buttons were removed on
+ * 2026-12-13. Those functions are keypad keys. */
 
 /* RGB LED, common cathode: high = on */
 #define LED_PORT        GPIOA

@@ -64,11 +64,10 @@ Matrix current: each MAX7219 draws about 330 mA with every LED on at full intens
 | PB1 | Keypad column 2 | GPIO_Input | Pull-up |
 | PB3 | Keypad column 3 | GPIO_Input | Pull-up, requires JTAG released |
 | PB4 | Keypad column 4 | GPIO_Input | Pull-up, requires JTAG released |
-| PB5 | Undo button | GPIO_Input | Pull-up, active low |
+| PB5, PB9 | Spare (buttons removed 2026-12-13; keypad does all control) | None | Unused |
 | PB6 | HT16K33 SCL | I2C1_SCL | 100 kHz |
 | PB7 | HT16K33 SDA | I2C1_SDA | 100 kHz |
 | PB8 | Audio PWM to the line-out jack | TIM4_CH3 | PWM |
-| PB9 | New Game button | GPIO_Input | Pull-up, active low |
 | PB10 | LCD backpack SCL | I2C2_SCL | 100 kHz. 5 V tolerant |
 | PB11 | LCD backpack SDA | I2C2_SDA | 100 kHz. 5 V tolerant |
 | PB12 | Matrix board 1 CS, via 74HCT541 | GPIO_Output | Push-pull, initial high |
@@ -160,12 +159,10 @@ All eight lines are GPIO, so a different order is a firmware change.
 Lighting: four LEDs (D2 to D5), each with its own series resistor (R7 to R10) from the 5 V
 rail to the anode, cathode to GND. Always on. White LEDs with 220 ohm, about 8 to 9 mA per LED.
 
-## 8. Buttons, pot, status
+## 8. Pot, status
 
 | Part | Connection |
 |---|---|
-| SW1 Undo | PB5 to GND |
-| SW2 New Game | PB9 to GND |
 | RV1 brightness pot | Ends to the Blue Pill 3.3 pin and GND, wiper to PA0 |
 | D1 RGB LED, common cathode | PA8, PA9, PA10 through R1, R2, R3 (220 to 330 ohm) to the anodes. Cathode to GND |
 | BZ1 passive buzzer | + to PA6, - to GND |

@@ -15,7 +15,7 @@ directly to use it at the bench without a network.
 
 ## What the page does
 
-- Walks 31 steps in ten stages, one subsystem at a time. Each stage ends in a measured pass
+- Walks 30 steps in ten stages, one subsystem at a time. Each stage ends in a measured pass
   criterion before the next subsystem is connected.
 - Lights the pins for the current step on a pin map of every part. Selecting a pin traces
   its net across all parts.
@@ -32,7 +32,7 @@ directly to use it at the bench without a network.
 | 4 | LED matrix | Both boards light at the intensity cap, current per board recorded |
 | 5 | LCD | I2C2 scan finds the backpack, stable text on four rows |
 | 6 | Keypad and lighting | 16 of 16 keys, one event per press |
-| 7 | Buttons and pot | Active-low read, ADC sweeps 0 to 4095 |
+| 7 | Pot | ADC sweeps 0 to 4095 |
 | 8 | Status | Three LED colors, three buzzer tones |
 | 9 | Audio | Clean tone into a powered speaker on the jack |
 | 10 | Integration | Rails in tolerance under full load, total current well below the 3 A fuse |
@@ -88,7 +88,7 @@ the page and in [`WIRING.md`](WIRING.md).
 | `lcd2004.h`, `lcd2004.c` | HD44780 20x4 driver through a PCF8574 I2C backpack on I2C2 |
 | `max7219.h`, `max7219.c` | Two eight-MAX7219 chains on SPI2 with software chip selects and an intensity cap |
 | `keypad.h`, `keypad.c` | Matrix scan with a 300 ms event lockout |
-| `inputs.h`, `inputs.c` | Undo and New Game buttons, ADC read, brightness pot |
+| `inputs.h`, `inputs.c` | ADC read, brightness pot |
 | `status.h`, `status.c` | RGB LED, buzzer tones on TIM3 |
 | `audio.h`, `audio.c` | Sine tone through a 64 kHz PWM carrier on TIM4 to the line-out jack, with a volume cap |
 
