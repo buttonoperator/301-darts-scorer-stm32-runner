@@ -6,8 +6,9 @@ keypad lighting run from 5 V. The only 3.3 V source is the Blue Pill regulator.
 
 Verification state: PA13, PA14 and PC13 are verified on hardware. Every other connection is
 unverified until its bring-up step passes. The Blue Pill header order was read from the
-silkscreen on 2026-11-14. The matrix input header, LCD backpack header and keypad module order
-are the usual conventions until measurement sheet rows 37, 45 and 52 to 54 are filled.
+silkscreen on 2026-11-14. The matrix input header and LCD backpack header orders were read
+from the parts on 2026-12-13 (measurement sheet rows 37, 45). The keypad order is from the
+seller schematic (row 53).
 
 Designators follow the Altium schematic of 2026-12-12 and Module Pin Tables v4 addendum A.
 
@@ -144,12 +145,15 @@ The contrast pot is on the backpack.
 
 ## 7. Keypad and lighting
 
-PMD Way 16 Key Keypad Module. Map the header with a continuity meter first.
+PMD Way 16 Key Keypad Module, 10-pin header, numbered 1 to 10 from the left with the keys
+facing you. Order from the seller schematic. Confirm one key first: key 1 closes pins 2 and 6.
 
-| Keypad line | MCU pin |
-|---|---|
-| ROW1, ROW2, ROW3, ROW4 | PA4, PA5, PA7, PA15 |
-| COL1, COL2, COL3, COL4 | PB0, PB1, PB3, PB4 |
+| Keypad pin | Line | MCU pin |
+|---|---|---|
+| 1 | NC | none |
+| 2, 3, 4, 5 | COL1, COL2, COL3, COL4 | PB0, PB1, PB3, PB4 |
+| 6, 7, 8, 9 | ROW1, ROW2, ROW3, ROW4 | PA4, PA5, PA7, PA15 |
+| 10 | NC | none |
 
 All eight lines are GPIO, so a different order is a firmware change.
 

@@ -593,11 +593,11 @@ footer button{font:500 12px var(--mono);padding:6px 11px}
       <div class="tbl"><table class="t">
         <thead><tr><th>Item</th><th>Detail</th></tr></thead>
         <tbody>
-          <tr><td>New part pin orders</td><td>Confirmed 2026-12-13 on the parts in hand: matrix input header VCC, GND, DIN, CS, CLK (sheet row 37; output end has DOUT in place of DIN), LCD backpack GND, VCC, SDA, SCL (row 45), backpack chip PCF8574T (row 46, expect 0x27). Keypad order still open (row 53).</td></tr>
+          <tr><td>New part pin orders</td><td>Confirmed 2026-12-13 on the parts in hand: matrix input header VCC, GND, DIN, CS, CLK (sheet row 37; output end has DOUT in place of DIN), LCD backpack GND, VCC, SDA, SCL (row 45), backpack chip PCF8574T (row 46, expect 0x27). Keypad order from the seller schematic (row 53).</td></tr>
           <tr><td>LCD in hand</td><td>2004 with a PCF8574T I2C backpack, confirmed on sheet row 44.</td></tr>
           <tr><td>Matrix current</td><td>Unmeasured. The intensity cap stays at 0x03 until row 43 is measured.</td></tr>
           <tr><td>Display current</td><td>Unmeasured on 5 V. The estimate is about 230 mA for both displays at full segments.</td></tr>
-          <tr><td>Keypad connector</td><td>The module in hand has a 10-pin unlabeled header and no parts on the back (sheet rows 51, 52, 54), so it is a passive matrix with two extra pins. Which 8 pins are rows and columns waits for the continuity map (row 53). Wire only the 8 matrix pins.</td></tr>
+          <tr><td>Keypad connector</td><td>10-pin header, passive matrix. Seller schematic: 1 NC, 2 to 5 COL1 to COL4, 6 to 9 ROW1 to ROW4, 10 NC. Confirm with one key (key 1 closes pins 2 and 6). The carrier J2 is still a 1x8 with rows on 1 to 4; its change is open.</td></tr>
           <tr><td>Carrier board</td><td>Altium schematic updated 2026-12-12 to this design. Footprints for J1, J4, J5, MX1, MX2 and C4, and the MF-R300 fuse hole size, wait for the measurements.</td></tr>
           <tr><td>Firmware</td><td>The drivers on this page are not yet built with ARM GCC or run on hardware. Each is verified when its step passes.</td></tr>
           <tr><td>Keypad lighting control</td><td>The LEDs are always on. No pin is assigned.</td></tr>
@@ -719,8 +719,8 @@ var STEPS = [
   fk:"Check", f:"Text is correct on all four rows and stable across five power cycles."},
 
  /* 20 */ {g:"Keypad", t:"Wire the keypad module", w:"8 wires",
-  d:"Rows are outputs that idle high. Columns are inputs with internal pull-ups. Map the module's header with a continuity meter first (measurement sheet rows 52 to 54): press a key and find the two pins that close.",
-  W:[["KP ROW1","Blue Pill PA4"],["KP ROW2","Blue Pill PA5"],["KP ROW3","Blue Pill PA7"],["KP ROW4","Blue Pill PA15"],["KP COL1","Blue Pill PB0"],["KP COL2","Blue Pill PB1"],["KP COL3","Blue Pill PB3"],["KP COL4","Blue Pill PB4"]],
+  d:"Rows are outputs that idle high. Columns are inputs with internal pull-ups. The module header has 10 pins, numbered 1 to 10 from the left with the keys facing you. Pins 1 and 10 are not connected (seller schematic, saved in the 301 score board folder). Confirm one key first: hold key 1 and check for continuity between pins 2 and 6.",
+  W:[["KP pin 6 (ROW1)","Blue Pill PA4"],["KP pin 7 (ROW2)","Blue Pill PA5"],["KP pin 8 (ROW3)","Blue Pill PA7"],["KP pin 9 (ROW4)","Blue Pill PA15"],["KP pin 2 (COL1)","Blue Pill PB0"],["KP pin 3 (COL2)","Blue Pill PB1"],["KP pin 4 (COL3)","Blue Pill PB3"],["KP pin 5 (COL4)","Blue Pill PB4"],["KP pins 1 and 10","not connected"]],
   P:["KP.*","BP.PA4","BP.PA5","BP.PA7","BP.PA15","BP.PB0","BP.PB1","BP.PB3","BP.PB4"],
   fk:"Watch", fw:1, f:"PA15, PB3 and PB4 are JTAG pins at reset. They work as GPIO only with SYS Debug set to Serial Wire. If the module has an IC on the back, stop: it is not a passive matrix."},
  /* 21 */ {g:"Keypad", t:"Scan and decode all 16 keys", c:["steps/keypad_test.c", "keypad.h", "keypad.c", "board.h", "board.c"], w:"Firmware",
@@ -808,9 +808,9 @@ var PK = {
      P:[["SCL","clock","I2C_SCL","i2c"],["SDA","data","I2C_SDA","i2c"],["GND","ground","GND","gnd"],["VIN","LED supply","+5V","p5"],["VIO","logic level","BP_3V3","p3"]]},
  DS2:{ref:"DS2", part:"HT16K33 backpack, 0x71", kind:"row", note:"A0 jumper bridged. Pin order and supplies as DS1.",
      P:[["SCL","clock","I2C_SCL","i2c"],["SDA","data","I2C_SDA","i2c"],["GND","ground","GND","gnd"],["VIN","LED supply","+5V","p5"],["VIO","logic level","BP_3V3","p3"]]},
- KP:{ref:"KP", part:"16-key keypad module", kind:"row", note:"PMD Way 16 Key Keypad Module. Row and column order assumed until measurement sheet rows 52 to 54 are filled. All eight lines are GPIO, so a different order is fixed in firmware.",
-     P:[["ROW1","row 1","KEY_R1","key"],["ROW2","row 2","KEY_R2","key"],["ROW3","row 3","KEY_R3","key"],["ROW4","row 4","KEY_R4","key"],
-        ["COL1","col 1","KEY_C1","key"],["COL2","col 2","KEY_C2","key"],["COL3","col 3","KEY_C3","key"],["COL4","col 4","KEY_C4","key"]]},
+ KP:{ref:"KP", part:"16-key keypad module", kind:"row", note:"PMD Way 16 Key Keypad Module, 10-pin header, passive 4 x 4 matrix (sheet rows 51 to 54). Pin order from the seller schematic: 1 NC, 2 to 5 COL1 to COL4, 6 to 9 ROW1 to ROW4, 10 NC. Key 1 closes pins 2 and 6.",
+     P:[["6","ROW1","KEY_R1","key"],["7","ROW2","KEY_R2","key"],["8","ROW3","KEY_R3","key"],["9","ROW4","KEY_R4","key"],
+        ["2","COL1","KEY_C1","key"],["3","COL2","KEY_C2","key"],["4","COL3","KEY_C3","key"],["5","COL4","KEY_C4","key"]]},
  KL:{ref:"D2 to D5", part:"Keypad lighting, always on", kind:"row", note:"Four identical branches. White LEDs, 220 Ω each.",
      P:[["R.1","R7 to R10","+5V","p5"],["R.2","to anode","KL_A","stat"],["A","LED anode","KL_A","stat"],["K","LED cathode","GND","gnd"]]},
  SW:{ref:"SW1, SW2", part:"Undo, New Game", kind:"row",
