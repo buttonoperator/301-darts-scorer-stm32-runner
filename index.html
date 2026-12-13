@@ -593,11 +593,11 @@ footer button{font:500 12px var(--mono);padding:6px 11px}
       <div class="tbl"><table class="t">
         <thead><tr><th>Item</th><th>Detail</th></tr></thead>
         <tbody>
-          <tr><td>New part pin orders</td><td>Matrix input header, LCD backpack header and keypad module order are the usual conventions until measurement sheet rows 37, 45 and 52 to 54 are filled.</td></tr>
-          <tr><td>LCD in hand</td><td>Order 4453 lists a 1602 I2C LCD. The build uses a 2004 with an I2C backpack (measurement sheet row 44). The driver handles 20 &times; 4; a 1602 needs only the row count changed.</td></tr>
+          <tr><td>New part pin orders</td><td>Confirmed 2026-12-13 on the parts in hand: matrix input header VCC, GND, DIN, CS, CLK (sheet row 37; output end has DOUT in place of DIN), LCD backpack GND, VCC, SDA, SCL (row 45), backpack chip PCF8574T (row 46, expect 0x27). Keypad order still open (row 53).</td></tr>
+          <tr><td>LCD in hand</td><td>2004 with a PCF8574T I2C backpack, confirmed on sheet row 44.</td></tr>
           <tr><td>Matrix current</td><td>Unmeasured. The intensity cap stays at 0x03 until row 43 is measured.</td></tr>
           <tr><td>Display current</td><td>Unmeasured on 5 V. The estimate is about 230 mA for both displays at full segments.</td></tr>
-          <tr><td>Keypad connector order</td><td>Not confirmed on the module in hand. A different order is a firmware change only.</td></tr>
+          <tr><td>Keypad connector</td><td>The module in hand has a 10-pin unlabeled header and no parts on the back (sheet rows 51, 52, 54), so it is a passive matrix with two extra pins. Which 8 pins are rows and columns waits for the continuity map (row 53). Wire only the 8 matrix pins.</td></tr>
           <tr><td>Carrier board</td><td>Altium schematic updated 2026-12-12 to this design. Footprints for J1, J4, J5, MX1, MX2 and C4, and the MF-R300 fuse hole size, wait for the measurements.</td></tr>
           <tr><td>Firmware</td><td>The drivers on this page are not yet built with ARM GCC or run on hardware. Each is verified when its step passes.</td></tr>
           <tr><td>Keypad lighting control</td><td>The LEDs are always on. No pin is assigned.</td></tr>
